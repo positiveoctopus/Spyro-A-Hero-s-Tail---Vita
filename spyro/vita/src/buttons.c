@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "recomp_types.h"
+
 #define N 64
 
 static float seg(float x, float y, float ax, float ay, float bx, float by) {     // the distance from a line
@@ -85,10 +87,66 @@ const void *spyro_button(const uint8_t *data, uint32_t w, uint32_t h) {
 	return NULL;
 }
 
+// The game's sentences (text.edb): a section per language, {how many at +14h, then for each: number, where its text is counted from this very
+// word, another such word, -1}. Four of them name the Xbox. The new sentence is longer than the room of the old one: it goes in a place of
+// its own and the word is made to point there. SPYRO_TEXT=xbox: the game's words
+extern uint32_t xbox_HeapAlloc(uint32_t size, uint32_t alignment);
+static void text_read(uint8_t *data, uint32_t n) {
+	enum { PLACES = 8, LETTERS = 640 };
+	static const char was[] = "Xbox", now[] = "PlayStation Vita";
+	static uint8_t *from, *to;
+	static uint16_t *place;
+	static uint32_t names[PLACES];
+	const char *e = getenv("SPYRO_TEXT");
+	uint32_t count, first;
+	if (e && !strcmp(e, "xbox")) return;
+	if (n >= 0x40 && (memcpy(&first, data + 0x18, 4), first == 0x22010000u)) {
+		from = data;
+		to = data + n;
+	} else if (from && data == to)      // the section comes in more than one read
+		to = data + n;
+	else
+		return;
+	memcpy(&count, from + 0x14, 4);
+	if (count > 4096 || from + 0x18 + count * 16 > to) return;
+	for (uint32_t i = 0; i < count; i++) {
+		uint8_t *entry = from + 0x18 + i * 16;
+		uint32_t name, at, k, out = 0, found = 0;
+		memcpy(&name, entry, 4);
+		memcpy(&at, entry + 4, 4);
+		if (at > (uint32_t)(to - entry - 4) || (at & 1)) continue;      // not here yet, or already ours
+		const uint16_t *s = (const uint16_t *)(entry + 4 + at);
+		const uint32_t most = (uint32_t)(to - (const uint8_t *)s) / 2;
+		for (k = 0; k < most && s[k]; k++)
+			if (k >= 3 && s[k] == 'x' && s[k - 1] == 'o' && s[k - 2] == 'b' && s[k - 3] == 'X') found = 1;
+		if (!found || k == most || k > LETTERS - 40) continue;
+		if (!place) {
+			const uint32_t va = xbox_HeapAlloc(PLACES * LETTERS * 2, 16);
+			if (!va) return;
+			place = (uint16_t *)XBOX_PTR(va);
+		}
+		for (k = 0; k < PLACES && names[k] && names[k] != name; k++) ;
+		if (k == PLACES) continue;
+		names[k] = name;
+		uint16_t *d = place + k * LETTERS;
+		while (*s && out < LETTERS - 20)
+			if (s[0] == was[0] && s[1] == was[1] && s[2] == was[2] && s[3] == was[3]) {
+				for (const char *c = now; *c; c++) d[out++] = (uint8_t)*c;
+				s += 4;
+			} else
+				d[out++] = *s++;
+		d[out] = 0;
+		at = (uint32_t)((uintptr_t)d - (uintptr_t)(entry + 4));
+		memcpy(entry + 4, &at, 4);
+		fprintf(stderr, "[TEXT] sentence %08X: the PlayStation Vita\n", name);
+	}
+}
+
 // Called with what each file read has brought. The button turning over a character one can talk to is a model of its own: panel.edb has
 // the Y of the Xbox and the triangle of the PlayStation next to each other (models 13h and 12h of its list), and the script that shows
 // one of them says which by number
 void spyro_file_read(uint8_t *data, uint32_t n) {
+	text_read(data, n);
 	const char *e = getenv("SPYRO_BUTTONS");
 	static const uint8_t panel[8] = { 'M', 'O', 'E', 'G', 0x28, 0, 0, 1 };
 	static const uint32_t was[3] = { 0xFFFFFFFFu, 0xFFFFFFFFu, 0x82000013u };

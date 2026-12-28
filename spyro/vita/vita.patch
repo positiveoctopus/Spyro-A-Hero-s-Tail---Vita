@@ -1,5 +1,5 @@
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/CMakeLists.txt tree/CMakeLists.txt
---- base/CMakeLists.txt	2026-12-28 13:15:36.883713228 +0000
+--- base/CMakeLists.txt	2026-12-28 15:02:41.434767141 +0000
 +++ tree/CMakeLists.txt	2026-12-28 11:26:44.590950818 +0000
 @@ -1,4 +1,4 @@
 -# FIFA Street (Xbox) for the PS Vita. Derived from DestroyAllHumans2-Vita's build (MIT).
@@ -49,7 +49,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  	FILE ${ART}/bg.png sce_sys/livearea/contents/bg.png
  	FILE ${ART}/startup.png sce_sys/livearea/contents/startup.png
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_bridge.c tree/ext/src/kernel/kernel_bridge.c
---- base/ext/src/kernel/kernel_bridge.c	2026-12-28 13:15:36.893094716 +0000
+--- base/ext/src/kernel/kernel_bridge.c	2026-12-28 15:02:41.438091050 +0000
 +++ tree/ext/src/kernel/kernel_bridge.c	2026-12-28 13:14:43.908225596 +0000
 @@ -3882,6 +3882,7 @@
      {
@@ -70,7 +70,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          BRIDGE_MEM32(out_va +  4) = 0;
          BRIDGE_MEM32(out_va +  8) = (uint32_t)size.LowPart;  /* PartitionLength */
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_file.c tree/ext/src/kernel/kernel_file.c
---- base/ext/src/kernel/kernel_file.c	2026-12-28 13:15:36.893713676 +0000
+--- base/ext/src/kernel/kernel_file.c	2026-12-28 15:02:41.438761569 +0000
 +++ tree/ext/src/kernel/kernel_file.c	2026-12-28 01:01:44.921967983 +0000
 @@ -16,6 +16,7 @@
  
@@ -129,7 +129,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              IoStatusBlock->Information = sizeof(XBOX_FILE_FS_SIZE_INFORMATION);
              return STATUS_SUCCESS;
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_hal.c tree/ext/src/kernel/kernel_hal.c
---- base/ext/src/kernel/kernel_hal.c	2026-12-28 13:15:36.893911076 +0000
+--- base/ext/src/kernel/kernel_hal.c	2026-12-28 15:02:41.439057316 +0000
 +++ tree/ext/src/kernel/kernel_hal.c	2026-12-28 11:21:12.234492204 +0000
 @@ -734,6 +734,8 @@
          *Result = AV_PACK_HDTV
@@ -141,7 +141,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
           * | HDTV-mode bits 0xE0000 | refresh), e.g. 0x00400101 for the
           * composite cable a retail console ships with. */
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_path.c tree/ext/src/kernel/kernel_path.c
---- base/ext/src/kernel/kernel_path.c	2026-12-28 13:15:36.894152289 +0000
+--- base/ext/src/kernel/kernel_path.c	2026-12-28 15:02:41.439315158 +0000
 +++ tree/ext/src/kernel/kernel_path.c	2026-12-28 00:56:59.611845975 +0000
 @@ -523,6 +523,75 @@
          xbox_log(XBOX_LOG_WARN, XBOX_LOG_PATH, "mkdir %s: %s", tmp, strerror(errno));
@@ -327,7 +327,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
           * [FILE] status line can be paired with what was opened. */
          {
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_xbox.c tree/ext/src/kernel/kernel_xbox.c
---- base/ext/src/kernel/kernel_xbox.c	2026-12-28 13:15:36.894400335 +0000
+--- base/ext/src/kernel/kernel_xbox.c	2026-12-28 15:02:41.439515552 +0000
 +++ tree/ext/src/kernel/kernel_xbox.c	2026-12-28 11:21:12.233895683 +0000
 @@ -141,7 +141,7 @@
          /* fifastreet: the console's own (system.c) */
@@ -354,8 +354,17 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              if (Type) *Type = 4; /* REG_DWORD */
              if (ResultLength) *ResultLength = sizeof(ULONG);
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/nv2a_gpu_gl.inc tree/ext/src/kernel/nv2a_gpu_gl.inc
---- base/ext/src/kernel/nv2a_gpu_gl.inc	2026-12-28 13:15:36.894687711 +0000
-+++ tree/ext/src/kernel/nv2a_gpu_gl.inc	2026-12-28 13:09:20.472105306 +0000
+--- base/ext/src/kernel/nv2a_gpu_gl.inc	2026-12-28 15:02:41.439804083 +0000
++++ tree/ext/src/kernel/nv2a_gpu_gl.inc	2026-12-28 14:30:45.650350763 +0000
+@@ -270,7 +270,7 @@
+ #endif
+ static int s_opaque_now;           // fifastreet: this draw blends by its alpha, and its alpha is 1 everywhere
+ static int s_glow_opaque_now;        /* (141) this draw is such a pass, drawn opaque (RECOMP_GPU_GLOW_PASS=2) */
+-static uint32_t s_at_early_pass, s_at_early_fail, s_at_noscan;
++static uint32_t s_at_early_pass, s_at_early_fail, s_at_noscan, s_at_kept;
+ static uint32_t s_range_hits, s_range_scans, s_range_changed;      /* vertex range scan cache */
+ static uint32_t s_slm_hits, s_slm_miss;                            /* alpha slice memo */
+ static uint32_t s_range_verts;                                     /* vertices scanned */
 @@ -1632,7 +1632,10 @@
                  (double)s_rs_x, (double)s_rs_y, (int)(640 * s_rs_x + 0.5f), (int)(480 * s_rs_y + 0.5f),
                  s_rs_dyn ? "; dynamic width on" : "");
@@ -416,6 +425,15 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          if (block && dxt_ok && !s_dxt_broken) {
              GLenum ifmt = t->color == 0x0C ? GL_COMPRESSED_RGBA_S3TC_DXT1_EXT
                          : t->color == 0x0E ? GL_COMPRESSED_RGBA_S3TC_DXT3_EXT
+@@ -3843,7 +3858,7 @@
+         // fifastreet: the pitch register says something only of the linear formats. The title leaves another value in it when the
+         // match begins: all of its textures were taken for new ones there, uploaded again (350 ms) and their HD pictures read again
+         const uint32_t pitch = tex_size_from_format(t->color) ? 0 : t->pitch;
+-        uint32_t sk = ((t->offset >> 8) ^ (t->offset >> 20) ^ t->color * 31u ^ t->width) & 4095u;
++        uint32_t sk = (((t->offset >> 7) ^ t->color * 31u << 20 ^ t->width << 8) * 2654435761u) >> 20;   // spyro: textures 128 bytes apart shared a slot
+         int si = slot[sk] - 1;
+ #define GPU_TEX_MATCH(c) ((c)->va == t->offset && (c)->fmt == t->color && (c)->w == t->width \
+             && (c)->h == t->height && (c)->pitch == pitch && (c)->palette == (t->color == 0x0B ? t->palette : 0) \
 @@ -4084,8 +4099,8 @@
      "varying vec4 v_t0; varying vec4 v_t1; varying vec4 v_t2; varying vec4 v_t3;\n"
      "void main() {\n"
@@ -601,6 +619,28 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          glColorMask((param & 0x20) != 0, (param & 0x40) != 0, (param & 0x80) != 0, (param & 0x10) != 0);
          glClearColor(c[0], c[1], c[2], c[3]);
          bits |= GL_COLOR_BUFFER_BIT;
+@@ -6415,10 +6465,10 @@
+ #endif
+             s_t_vsh = s_t_prep = s_t_tex = s_t_unif = s_t_attr = s_t_draw = s_t_flip = s_t_flush = 0;
+             if (frames && s_at_tested)
+-                fprintf(stderr, "[FPS]   alpha test: %u draws/frame have it, %u drop it as blended effects, %u as provably passing; vertex range scans %u/frame (%u vertices; %u reused, %u rescanned after a change); slice evaluations %u/frame (%u remembered); settled early %u pass / %u fail, %u without reading vertices\n",
++                fprintf(stderr, "[FPS]   alpha test: %u draws/frame have it, %u drop it as blended effects, %u as provably passing; vertex range scans %u/frame (%u vertices; %u reused, %u rescanned after a change); slice evaluations %u/frame (%u remembered); settled early %u pass / %u fail, %u without reading vertices, %u kept from before\n",
+                         s_at_tested / frames, s_at_skip_blend / frames, s_at_skip_proof / frames,
+                         s_range_scans / frames, s_range_verts / frames, s_range_hits / frames, s_range_changed / frames,
+-                        s_slm_miss / frames, s_slm_hits / frames, s_at_early_pass / frames, s_at_early_fail / frames, s_at_noscan / frames);
++                        s_slm_miss / frames, s_slm_hits / frames, s_at_early_pass / frames, s_at_early_fail / frames, s_at_noscan / frames, s_at_kept / frames);
+             if (frames && s_at_glow)
+                 fprintf(stderr, "[FPS]   glow passes drawn without an alpha test that discards them whole: %.2f/frame\n",
+                         (double)s_at_glow / frames);
+@@ -6438,7 +6488,7 @@
+             }
+             shc_report();          /* build 130 */
+             s_at_tested = s_at_skip_blend = s_at_skip_proof = 0;
+-            s_at_early_pass = s_at_early_fail = s_at_noscan = 0;
++            s_at_early_pass = s_at_early_fail = s_at_noscan = s_at_kept = 0;
+             s_range_scans = s_range_hits = s_range_changed = 0; s_slm_hits = s_slm_miss = 0; s_range_verts = 0;
+             if (s_tframes) {
+                 double f2 = (double)s_tframes * 1000.0;
 @@ -6812,8 +6862,8 @@
                   (used_in & 2u) ? "V1" : "vec4(0.0)");
      sb_add(&b, "  v_fog = u_fogp.x > 0.5 ? clamp(f, 0.0, 1.0) : 1.0;\n"); if (vend) vsh_end_text(&b); else sb_add(&b,
@@ -712,7 +752,46 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          e->r = s_vin[n][comp];
          s_range_pending = NULL;
          s_range_scans++;
-@@ -9427,7 +9491,7 @@
+@@ -7926,8 +7990,13 @@
+     return 1;
+ }
+ 
++#define AT_NO_SLOTS 8192
++typedef struct { uint32_t key, h2, until; } AtNo;
++static AtNo s_at_no[AT_NO_SLOTS];
+ static int gpu_atest_never_fails_x(int use_rc)
+ {
++    AtNo *no = NULL;
++    uint32_t nokey = 0, noh = 0;
+     static int on = -1;
+     uint32_t ref = s_gpu.alpha_ref & 0xFF, func = s_gpu.alpha_func & 7;
+     AIv out;
+@@ -8054,6 +8123,16 @@
+             if (pass_unknown) { s_at_early_pass++; s_at_skip_proof++; return 1; }
+             if (!need4 && !need5) return 0;      /* nothing more to know */
+             if (!can_pass) { s_at_early_fail++; return 0; }
++            /* spyro: 850 draws keep the test and 120 lose it, and the answer hardly ever changes. A draw whose vertices did not prove it
++             * keeps its test for the next 30 to 61 frames without reading them again: always right, the test is only not dropped */
++            if (!s_at_reference && s_at_vsh) {
++                const uint32_t w_[6] = { h1, h2, (uint32_t)(uintptr_t)s_at_vsh, s_gpu.attr[0].offset ^ (uint32_t)s_gpu.inline_active, s_at_nidx ? s_at_idx[0] | (uint32_t)s_at_idx[s_at_nidx - 1] << 16 : 0, s_at_nidx };
++                uint32_t k_ = 2166136261u;
++                for (q = 0; q < 6; q++) { k_ = (k_ ^ w_[q]) * 16777619u; k_ ^= k_ >> 15; }
++                no = &s_at_no[k_ & (AT_NO_SLOTS - 1)];
++                if (no->key == k_ && no->h2 == h2 && (int32_t)(no->until - s_gpu_frame) > 0) { s_at_kept++; return 0; }
++                nokey = k_; noh = h2;
++            }
+         }
+         /* First without reading any vertices: a vertex program whose alpha
+          * is a material constant, its lighting terms multiplied away by
+@@ -8075,6 +8154,7 @@
+     }
+     ok = at_passes(out, func, ref);
+     if (ok) s_at_skip_proof++;
++    else if (no) { no->key = nokey; no->h2 = noh; no->until = s_gpu_frame + 30u + (nokey >> 27); }
+     return ok;
+ }
+ 
+@@ -9427,7 +9507,7 @@
      int i;
      s_lc.due = s_gpu_frame - 1000u;
      for (i = 0; i < s_nrts; i++)
@@ -721,7 +800,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      if (!to || !to->tex || !scene) return;
      gpu_blur_quad(to->fbo, scene->tex, -1.0f, to->tw, to->th);
      to->last_frame = s_gpu_frame;
-@@ -9441,7 +9505,7 @@
+@@ -9441,7 +9521,7 @@
      if (s_lc.on < 0) { const char *e = getenv("FIFS_LATECOPY"); s_lc.on = !(e && e[0] == '0'); }
      if (!s_lc.on || s_gpu.blend_enable || s_gpu.idx_count != 4 || !s_gpu.pitch || s_gpu.pitch / surface_bpp() > 320) return 0;
      from = gpu_rt_find(s_gpu.texs[0].offset);
@@ -730,7 +809,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      if (s_lc.due == s_gpu_frame) { gpu_late_now(); return 0; }          // (the glow's copy: now)
      to = gpu_rt_find(dma_resolve(s_gpu.color_offset));
      if (!to || !to->tex || to->w != 256 || s_gpu.clip_w != 256 || s_gpu.clip_h != 256) return 0;
-@@ -9463,7 +9527,7 @@
+@@ -9463,7 +9543,7 @@
              if (s_gpu_frame - s_bl.seen != 1u || s_bl.ready == s_gpu_frame || s_gpu.idx_count != 4) return 0;
              from = gpu_rt_find(s_gpu.texs[0].offset);
              scene = gpu_rt_find(dma_resolve(s_gpu.color_offset));
@@ -739,7 +818,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              if (!s_bl.pre.fbo) { gpu_blur_target(&s_bl.pre); if (s_bl.on == 2) gpu_blur_target(&s_bl.test); }
              if (!gpu_blur_quad(s_bl.pre.fbo, scene->tex, -1.0f, 320, 240)) { s_bl.on = 0; return 0; }
              {   // (no depth nor stencil there, and what the title tests them for always passes: gpu_glow_ds)
-@@ -9486,7 +9550,7 @@
+@@ -9486,7 +9566,7 @@
      } else if (s_bl.seen == s_gpu_frame && s_bl.ready == s_gpu_frame && s_bl.due != s_gpu_frame && dma_resolve(s_gpu.color_offset) == s_bl.va) {     // its copy
          const GpuRT *from = gpu_rt_find(s_gpu.texs[0].offset);
          GpuRT *to = gpu_rt_find(s_bl.va);
@@ -748,7 +827,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          s_bl.due = s_gpu_frame;
          if (s_bl.on == 2) return 0;
          to->last_frame = s_gpu_frame;
-@@ -10802,8 +10866,9 @@
+@@ -10802,8 +10882,9 @@
  
  static void vsh_end_text(Sb *b)
  {
@@ -761,7 +840,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  }
  
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/nv2a_pb_exec.c tree/ext/src/kernel/nv2a_pb_exec.c
---- base/ext/src/kernel/nv2a_pb_exec.c	2026-12-28 13:15:36.895351666 +0000
+--- base/ext/src/kernel/nv2a_pb_exec.c	2026-12-28 15:02:41.440363623 +0000
 +++ tree/ext/src/kernel/nv2a_pb_exec.c	2026-12-28 11:52:01.094191304 +0000
 @@ -328,6 +328,7 @@
      uint32_t two_side_light;            /* SET_TWO_SIDE_LIGHT_EN: back faces take oB0/oB1 */
@@ -837,7 +916,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      case 0x029C: s_gpu.fog_mode = param; break;
      case 0x09C0: memcpy(&s_gpu.fog_param[0], &param, 4); break;
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/nv2a_shc.inc tree/ext/src/kernel/nv2a_shc.inc
---- base/ext/src/kernel/nv2a_shc.inc	2026-12-28 13:15:36.895568539 +0000
+--- base/ext/src/kernel/nv2a_shc.inc	2026-12-28 15:02:41.440637215 +0000
 +++ tree/ext/src/kernel/nv2a_shc.inc	2026-12-28 11:26:44.544043828 +0000
 @@ -50,7 +50,7 @@
  static volatile uint32_t s_shc_head, s_shc_tail;  /* FIFO: pushed (GPU thread) / popped (compiler thread) */
@@ -880,7 +959,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              (unsigned)sceKernelGetThreadCpuAffinityMask(th), s_shc_burst);
  }
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/src/checks.c tree/src/checks.c
---- base/src/checks.c	2026-12-28 13:15:36.901418956 +0000
+--- base/src/checks.c	2026-12-28 15:02:41.449656610 +0000
 +++ tree/src/checks.c	2026-12-28 00:48:37.932778640 +0000
 @@ -53,14 +53,14 @@
  	char path[128];
@@ -903,8 +982,8 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  		fatal_error("libshacccg.suprx is not installed.\n\nInstall it with ShaRKBR33D and open the game again.");
  }
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/src/main.c tree/src/main.c
---- base/src/main.c	2026-12-28 13:15:36.901572674 +0000
-+++ tree/src/main.c	2026-12-28 00:29:36.099763510 +0000
+--- base/src/main.c	2026-12-28 15:02:41.449830059 +0000
++++ tree/src/main.c	2026-12-28 14:28:18.105719503 +0000
 @@ -1,5 +1,6 @@
 -/* main.c -- FIFA Street 2 (Xbox) recompilation, PS Vita entry point
 +/* main.c -- Spyro: A Hero's Tail (Xbox) recompilation, PS Vita entry point
@@ -913,15 +992,16 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
   * Boot order and thread set-up follow vita_main.c of DestroyAllHumans2-Vita (MIT).
   */
  
-@@ -155,6 +156,7 @@
+@@ -155,6 +156,8 @@
  	setenv("RECOMP_VBLANK", "1", 0);
  	setenv("RECOMP_HEAP_RECLAIM", "1", 0);
  	setenv("RECOMP_GPU", "1", 0);
++	setenv("FIFS_VSLIT", "0", 0);		// FIFA's lit players, looked for at every program the game loads: not here
 +	setenv("RECOMP_HIDE_FILES", ".xmv", 0);	// the films ask for sound streams, which are not there yet
  
  	scePowerSetArmClockFrequency(444);
  	scePowerSetBusClockFrequency(222);
-@@ -175,7 +177,7 @@
+@@ -175,7 +178,7 @@
  		fatal_error("Not enough memory to start.\n\nClose other applications and plugins and try again.");
  	g_xbox_mem_offset = xbox_GetMemoryOffset();
  	xbox_kernel_init();
@@ -931,7 +1011,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  	recomp_dispatch_init();
  	fprintf(stderr, "Entering the game\n");
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/src/vita_gpu.c tree/src/vita_gpu.c
---- base/src/vita_gpu.c	2026-12-28 13:15:36.902172965 +0000
+--- base/src/vita_gpu.c	2026-12-28 15:02:41.450259343 +0000
 +++ tree/src/vita_gpu.c	2026-12-28 11:26:33.234964839 +0000
 @@ -244,6 +244,8 @@
          vglDisplayMultisample(present && present[0] == '0' ? SCE_GXM_MULTISAMPLE_NONE : -1);
@@ -943,7 +1023,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      {   /* build 136: RECOMP_SHC_FAST=<fastmath><fastint> (default 11) -- the same options for vitaGL's own
           * compiles as for the compiler thread's (nv2a_gpu_gl.inc gpu_cg_opts) */
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/src/without_native.c tree/src/without_native.c
---- base/src/without_native.c	2026-12-28 13:15:36.903033154 +0000
+--- base/src/without_native.c	2026-12-28 15:02:41.450448933 +0000
 +++ tree/src/without_native.c	2026-12-28 00:36:32.887753351 +0000
 @@ -4,3 +4,6 @@
  __attribute__((weak)) void fifs_box_draw(uint32_t indices, uint32_t count) { (void)indices; (void)count; }
@@ -957,7 +1037,7 @@ Binary files base/tools/__pycache__/live.cpython-313.pyc and tree/tools/__pycach
 Binary files base/tools/__pycache__/postgen.cpython-313.pyc and tree/tools/__pycache__/postgen.cpython-313.pyc differ
 Binary files base/tools/__pycache__/x87.cpython-313.pyc and tree/tools/__pycache__/x87.cpython-313.pyc differ
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/tools/clang-gen-cc.sh tree/tools/clang-gen-cc.sh
---- base/tools/clang-gen-cc.sh	2026-12-28 13:15:36.903100853 +0000
+--- base/tools/clang-gen-cc.sh	2026-12-28 15:02:41.450501475 +0000
 +++ tree/tools/clang-gen-cc.sh	2026-12-28 00:32:54.401546573 +0000
 @@ -38,7 +38,9 @@
  flags=(--target=armv7a-none-eabihf "--sysroot=$SDK/arm-vita-eabi" -isystem "$SDK/arm-vita-eabi/include"
@@ -971,7 +1051,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  if [[ "${DAH2_CLANG_PGO_GEN:-0}" == 1 ]]; then
    # the training build (DAH2_PGO=gen): counters for every region; LLVM's profile runtime for the Vita
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/tools/x87.py tree/tools/x87.py
---- base/tools/x87.py	2026-12-28 13:15:36.903222007 +0000
+--- base/tools/x87.py	2026-12-28 15:02:41.450587445 +0000
 +++ tree/tools/x87.py	2026-12-28 01:44:22.883809155 +0000
 @@ -5,8 +5,11 @@
  # every line, and what every callee leaves on the stack, is worked out first. The top

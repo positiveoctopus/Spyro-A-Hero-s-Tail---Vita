@@ -5,6 +5,7 @@
  */
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -784,4 +785,45 @@ void sub_001B92A0(void) {
 		memcpy(seen, now, sizeof seen);
 	else
 		seen[5] = 0;
+}
+
+// The game turns Spyro the shortest way, except when it believes that the stick is being swung round: then on in the same direction. It
+// takes for a swing any turn of more than 3.6 degrees in the last frame with the stick now on the other side: left for a moment and then
+// forward is enough, and Spyro goes nearly all the way round, off a platform too. (At 30 frames a second or fewer the game skips all this.)
+// Here the long way asks for a stick that did go round, and for a turn that is not far longer than the other one: flag 40h is the
+// game's own "the shortest, this time". SPYRO_TURN=xbox: as the game does
+extern void sub_000C2BC0_game(void);
+static float near_way(float a) {
+	return remainderf(a, 6.2831855f);
+}
+
+void sub_000C2BC0(void) {
+	enum { HISTORY = 32, SAMPLES = 16 };
+	static int own = -1;
+	uint8_t *spyro = HOST(g_ecx);
+	const uint8_t *body = HOST(MEM32(g_ecx + 4));
+	if (own < 0) {
+		const char *e = getenv("SPYRO_TURN");
+		own = !(e && !strcmp(e, "xbox"));
+	}
+	if (own) {
+		const float now = F32(body, 0xDC), last = near_way(now - F32(spyro, 0x888)), rest = near_way(ARGF(1) - now);
+		if (last * rest < 0) {
+			const uint32_t newest = U32(spyro, 0xD04);
+			float swing = 0, after = 0;
+			int known = 0;
+			for (uint32_t i = 0; i < SAMPLES; i++) {
+				const uint8_t *s = spyro + 0x984 + ((newest - i) & (HISTORY - 1)) * 0x1C;     // x, y, the other stick, angle, how far
+				if (F32(s, 0x14) == 0)
+					break;
+				if (known)
+					swing += near_way(after - F32(s, 0x10));
+				after = F32(s, 0x10);
+				known = 1;
+			}
+			if (fabsf(rest) < 1.5707964f || (last > 0 ? swing : -swing) < 1.5707964f)
+				U32(spyro, 0x54C) |= 0x40;
+		}
+	}
+	sub_000C2BC0_game();
 }

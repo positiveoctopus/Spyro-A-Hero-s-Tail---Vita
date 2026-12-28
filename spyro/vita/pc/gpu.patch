@@ -1,5 +1,14 @@
 --- a/gpu/nv2a_gpu_gl.inc
 +++ b/gpu/nv2a_gpu_gl.inc
+@@ -263,7 +263,7 @@
+ static void gpu_repro_flip(void);   /* (build 146, below gpu_draw_program) */
+ #endif
+ static int s_glow_opaque_now;        /* (141) this draw is such a pass, drawn opaque (RECOMP_GPU_GLOW_PASS=2) */
+-static uint32_t s_at_early_pass, s_at_early_fail, s_at_noscan;
++static uint32_t s_at_early_pass, s_at_early_fail, s_at_noscan, s_at_kept;
+ static uint32_t s_range_hits, s_range_scans, s_range_changed;      /* vertex range scan cache */
+ static uint32_t s_slm_hits, s_slm_miss;                            /* alpha slice memo */
+ static uint32_t s_range_verts;                                     /* vertices scanned */
 @@ -2314,6 +2314,18 @@
          uint32_t block = d3d8_format_dxt_block_bytes(t->color);
          if (dxt_ok < 0)
@@ -19,6 +28,15 @@
          if (block && dxt_ok && !s_dxt_broken) {
              GLenum ifmt = t->color == 0x0C ? GL_COMPRESSED_RGBA_S3TC_DXT1_EXT
                          : t->color == 0x0E ? GL_COMPRESSED_RGBA_S3TC_DXT3_EXT
+@@ -2999,7 +3011,7 @@
+         static int16_t slot[4096];
+         // fifastreet: the pitch register says something only of the linear formats: with it, a match began with every texture sent again
+         const uint32_t pitch = tex_size_from_format(t->color) ? 0 : t->pitch;
+-        uint32_t sk = ((t->offset >> 8) ^ (t->offset >> 20) ^ t->color * 31u ^ t->width) & 4095u;
++        uint32_t sk = (((t->offset >> 7) ^ t->color * 31u << 20 ^ t->width << 8) * 2654435761u) >> 20;   // spyro: textures 128 bytes apart shared a slot
+         int si = slot[sk] - 1;
+ #define GPU_TEX_MATCH(c) ((c)->va == t->offset && (c)->fmt == t->color && (c)->w == t->width \
+             && (c)->h == t->height && (c)->pitch == pitch && (c)->palette == (t->color == 0x0B ? t->palette : 0) \
 @@ -3228,8 +3240,8 @@
      "varying vec4 v_t0; varying vec4 v_t1; varying vec4 v_t2; varying vec4 v_t3;\n"
      "void main() {\n"
@@ -81,6 +99,28 @@
          glColorMask((param & 0x20) != 0, (param & 0x40) != 0, (param & 0x80) != 0, (param & 0x10) != 0);
          glClearColor(c[0], c[1], c[2], c[3]);
          bits |= GL_COLOR_BUFFER_BIT;
+@@ -4800,10 +4829,10 @@
+ #endif
+             s_t_vsh = s_t_prep = s_t_tex = s_t_unif = s_t_attr = s_t_draw = s_t_flip = s_t_flush = 0;
+             if (frames && s_at_tested)
+-                fprintf(stderr, "[FPS]   alpha test: %u draws/frame have it, %u drop it as blended effects, %u as provably passing; vertex range scans %u/frame (%u vertices; %u reused, %u rescanned after a change); slice evaluations %u/frame (%u remembered); settled early %u pass / %u fail, %u without reading vertices\n",
++                fprintf(stderr, "[FPS]   alpha test: %u draws/frame have it, %u drop it as blended effects, %u as provably passing; vertex range scans %u/frame (%u vertices; %u reused, %u rescanned after a change); slice evaluations %u/frame (%u remembered); settled early %u pass / %u fail, %u without reading vertices, %u kept from before\n",
+                         s_at_tested / frames, s_at_skip_blend / frames, s_at_skip_proof / frames,
+                         s_range_scans / frames, s_range_verts / frames, s_range_hits / frames, s_range_changed / frames,
+-                        s_slm_miss / frames, s_slm_hits / frames, s_at_early_pass / frames, s_at_early_fail / frames, s_at_noscan / frames);
++                        s_slm_miss / frames, s_slm_hits / frames, s_at_early_pass / frames, s_at_early_fail / frames, s_at_noscan / frames, s_at_kept / frames);
+             if (frames && s_at_glow)
+                 fprintf(stderr, "[FPS]   glow passes drawn without an alpha test that discards them whole: %.2f/frame\n",
+                         (double)s_at_glow / frames);
+@@ -4823,7 +4852,7 @@
+             }
+             shc_report();          /* build 130 */
+             s_at_tested = s_at_skip_blend = s_at_skip_proof = 0;
+-            s_at_early_pass = s_at_early_fail = s_at_noscan = 0;
++            s_at_early_pass = s_at_early_fail = s_at_noscan = s_at_kept = 0;
+             s_range_scans = s_range_hits = s_range_changed = 0; s_slm_hits = s_slm_miss = 0; s_range_verts = 0;
+             if (s_tframes) {
+                 double f2 = (double)s_tframes * 1000.0;
 @@ -5196,8 +5225,8 @@
                   (used_in & 2u) ? "V1" : "vec4(0.0)");
      sb_add(&b, "  v_fog = u_fogp.x > 0.5 ? clamp(f, 0.0, 1.0) : 1.0;\n"
@@ -192,6 +232,45 @@
          e->r = s_vin[n][comp];
          s_range_pending = NULL;
          s_range_scans++;
+@@ -6306,8 +6349,13 @@
+     return 1;
+ }
+ 
++#define AT_NO_SLOTS 8192
++typedef struct { uint32_t key, h2, until; } AtNo;
++static AtNo s_at_no[AT_NO_SLOTS];
+ static int gpu_atest_never_fails_x(int use_rc)
+ {
++    AtNo *no = NULL;
++    uint32_t nokey = 0, noh = 0;
+     static int on = -1;
+     uint32_t ref = s_gpu.alpha_ref & 0xFF, func = s_gpu.alpha_func & 7;
+     AIv out;
+@@ -6434,6 +6482,16 @@
+             if (pass_unknown) { s_at_early_pass++; s_at_skip_proof++; return 1; }
+             if (!need4 && !need5) return 0;      /* nothing more to know */
+             if (!can_pass) { s_at_early_fail++; return 0; }
++            /* spyro: 850 draws keep the test and 120 lose it, and the answer hardly ever changes. A draw whose vertices did not prove it
++             * keeps its test for the next 30 to 61 frames without reading them again: always right, the test is only not dropped */
++            if (!s_at_reference && s_at_vsh) {
++                const uint32_t w_[6] = { h1, h2, (uint32_t)(uintptr_t)s_at_vsh, s_gpu.attr[0].offset ^ (uint32_t)s_gpu.inline_active, s_at_nidx ? s_at_idx[0] | (uint32_t)s_at_idx[s_at_nidx - 1] << 16 : 0, s_at_nidx };
++                uint32_t k_ = 2166136261u;
++                for (q = 0; q < 6; q++) { k_ = (k_ ^ w_[q]) * 16777619u; k_ ^= k_ >> 15; }
++                no = &s_at_no[k_ & (AT_NO_SLOTS - 1)];
++                if (no->key == k_ && no->h2 == h2 && (int32_t)(no->until - s_gpu_frame) > 0) { s_at_kept++; return 0; }
++                nokey = k_; noh = h2;
++            }
+         }
+         /* First without reading any vertices: a vertex program whose alpha
+          * is a material constant, its lighting terms multiplied away by
+@@ -6455,6 +6513,7 @@
+     }
+     ok = at_passes(out, func, ref);
+     if (ok) s_at_skip_proof++;
++    else if (no) { no->key = nokey; no->h2 = noh; no->until = s_gpu_frame + 30u + (nokey >> 27); }
+     return ok;
+ }
+ 
 --- a/gpu/nv2a_pb_exec.c
 +++ b/gpu/nv2a_pb_exec.c
 @@ -329,6 +329,7 @@

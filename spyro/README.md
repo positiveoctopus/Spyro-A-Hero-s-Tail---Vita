@@ -1,7 +1,7 @@
 # Spyro: A Hero's Tail (Xbox) su PS Vita: port in corso
 
-Stato: **il gioco parte e si gioca su una Vita vera** (due prove del proprietario, 2026-12-28). Nella seconda: zone lente con due core quasi
-al 100% e, in 16:9, pezzi dietro Spyro corrotti per un attimo. Le correzioni qui sotto ("Dopo la seconda prova") sono provate su Linux e in
+Stato: **il gioco parte e si gioca su una Vita vera** (tre prove del proprietario, 2026-12-28). Nella terza: 30-40 fotogrammi al
+secondo, 23 nella zona più lenta, e Spyro che a volte gira su se stesso prima di andare avanti. Le correzioni qui sotto ("Dopo la terza prova") sono provate su Linux e in
 Vita3K, **non ancora sulla console**.
 
 ## Perché questo gioco
@@ -175,9 +175,36 @@ console. Rallentando Linux a circa 9 fotogrammi al secondo
 la caduta si ripete: dipende quasi certamente dai passi di tempo troppo lunghi, non dalla parte Vita. Una corsa per velocità:
 non è una statistica. Una seconda corsa in Vita3K, con il VPK inviato, è rimasta nella mappa.
 
+## Dopo la terza prova sulla console
+Il registro della terza prova (con `DAH2_PROF_SECS=20`): 30-40 fotogrammi al secondo, 23 nella zona più lenta (854 disegni, circa 43 ms per
+fotogramma). Lì il thread che legge i comandi grafici lavora sempre e il chip non lo fa aspettare: il limite è quel thread. Voci principali:
+analisi del test alfa circa 27%, lettura dei comandi 14%, ricerca delle texture 9%, dei vertici 8%, dei vertex program 8%.
+
+- **Zone lente.** Un disegno per cui non si può togliere il test alfa viene ricordato per 30-61 fotogrammi, senza rifare l'analisi. Le texture
+  a 128 byte di distanza non cadono più nello stesso posto della tabella. È spenta una ricerca che serviva solo ai giocatori di FIFA.
+- **Giro di 360 gradi.** `sub_000C2BC0` gira Spyro per la via più breve, ma se crede che la levetta venga ruotata in tondo lo obbliga a
+  continuare dalla stessa parte. Le basta che nell'ultimo fotogramma Spyro abbia girato più di 3,6 gradi e che la levetta ora sia dall'altro
+  lato. La soglia non tiene conto della durata del fotogramma. Ora la via lunga richiede che la levetta abbia davvero ruotato di
+  almeno 90 gradi nello stesso verso e che la via breve superi i 90 gradi. `SPYRO_TURN=xbox`: come il gioco.
+- **"Xbox" nei testi.** Quattro frasi per lingua (salvataggi) in `text.edb`: `text_read` (`src/buttons.c`) scrive "PlayStation Vita" in
+  memoria mentre il file viene letto. La frase nuova è più lunga: va in uno spazio suo. `SPYRO_TEXT=xbox`: come il gioco.
+- **Shader.** Aggiunti quelli raccolti dal proprietario sulla console: 110 invece di 71.
+
+Verifiche su Linux, nella stessa partita:
+- Giro: stessa sequenza di levetta, 8 giri completi con la logica del gioco e 1 con la correzione, quello in cui la levetta ruotava davvero.
+  Era a circa 60 fotogrammi al secondo. A 30 o meno il gioco usa già solo la via breve, e infatti lì nessuna delle due versioni ha giri.
+- Test alfa, a circa 410 disegni: gli intervalli di vertici ricontrollati passano da 1.000-1.400 a 14 per fotogramma, con gli stessi disegni
+  semplificati (65-66 dimostrati). Prima (720.896 disegni) nessuna differenza rispetto all'analisi completa.
+- Testi: sostituiti in tutte e sei le lingue (4 frasi, 3 in tedesco), guardati a schermo in italiano.
+
+**Quanto guadagni la console non è ancora misurato.**
+
+**VPK del 2026-12-28 (quarto, 6.457.089 byte, SHA-256 `87d40321...`)**: 110 shader pronti. In Vita3K, con la memoria degli shader vuota, fino a Riccone e al primo livello giocabile:
+nessuno da compilare. Sulla console: da provare.
+
 ## Funzioni native e ottimizzazione
 Come per PMW2: si misura dove va il tempo, si riscrivono a mano in C e NEON le funzioni che pesano, si verifica che diano gli stessi bit.
-Sono 19, in `vita/src/native.c`: matrici, animazioni, collisioni, visibilità, ordinamento, invio dei disegni. `sub_001B92A0`, il ciclo che
+Sono 19 (più la correzione della rotazione), in `vita/src/native.c`: matrici, animazioni, collisioni, visibilità, ordinamento, invio dei disegni. `sub_001B92A0`, il ciclo che
 aspetta il fotogramma, ora dorme invece di girare a vuoto. Le funzioni grandi che impostano lo stato grafico (`0022EBB0`, `00233CE0`,
 `002338A0`) restano tradotte. Il VPK si compila con LTO, `-O3` e il profilo di una partita (`vita/pgo/`: solo nomi `sub_` e conteggi).
 
@@ -215,7 +242,7 @@ esclusa: chiama l'originale. Il profilo si rifà con `cmake -DTRAIN=ON` (`vita/p
 `vita/pc/floats.py` sceglie, dal registro di una build `-DCENSUS=ON`, le funzioni pesanti con i decimali sempre allineati a 4 byte.
 
 ## Prossimi passi
-1. Terza prova sulla console: zone lente (con `DAH2_PROF_SECS=20` in `env.txt` il registro dice in quali fasi va il tempo), pezzi corrotti.
+1. Quarta prova sulla console: zone lente (con `DAH2_PROF_SECS=20` in `env.txt` il registro dice in quali fasi va il tempo), pezzi corrotti.
 2. Raccogliere gli shader degli altri livelli dalla console.
 
 ## Licenze

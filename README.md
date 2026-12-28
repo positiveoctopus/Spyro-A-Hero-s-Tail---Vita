@@ -6,12 +6,11 @@ a partire dalla tua copia, e compilato per la PS Vita.
 **In questo repository non ci sono il gioco, i suoi dati, il codice tradotto, gli shader o un VPK pronto.** Serve la propria copia Xbox.
 
 ## Stato (2026-12-28)
-- Si gioca su una Vita vera (due prove del proprietario). Nella seconda: rallentamenti in alcune zone e, in 16:9, pezzi dietro Spyro
-  corrotti per un attimo.
-- Le correzioni per questi due difetti e il tasto PlayStation 3D sopra i personaggi sono verificati su Linux e in
-  Vita3K (terzo VPK), **non ancora sulla console**.
+- Si gioca su una Vita vera (tre prove del proprietario). Nella terza: 30-40 fotogrammi al secondo, 23 nella zona più lenta.
+- Quarto VPK, verificato su Linux e in Vita3K, **non ancora sulla console**: meno lavoro nelle zone lente, niente più giro di 360 gradi
+  prima di andare avanti, "PlayStation Vita" al posto di "Xbox" nei testi, 110 shader pronti.
 - Shader già compilati nel VPK, contro i fermi a ogni effetto nuovo.
-- La lingua segue quella della console: provato solo l'italiano.
+- La lingua segue quella della console: giocato solo in italiano.
 - I filmati `.xmv` (loghi e video extra) vengono saltati. Provato solo l'inizio del gioco.
 
 ## Come si usa
