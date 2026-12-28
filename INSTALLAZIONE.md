@@ -2,8 +2,11 @@
 
 ## Il VPK non è qui: perché
 Il VPK contiene il programma di Spyro tradotto, cioè codice del gioco di proprietà di altri, e shader che ne derivano. Questo repository è
-pubblico, quindi non si può allegare. Si crea dalla **propria copia** del gioco (parte 1), una volta sola. Chi ha già il proprio VPK
-passa alla parte 2.
+pubblico, quindi non si può allegare. Si crea dalla **propria copia** del gioco (parte 2), una volta sola. Chi ha già il proprio VPK
+fa solo le parti 1, 3 e 4.
+
+> **L'immagine `.iso` o `.xiso` da sola non basta.** Il gioco sulla Vita non sa leggerla: prima si estraggono i file sul computer
+> (parte 1), poi si copiano quelli (parte 3). L'immagine non va copiata sulla Vita.
 
 ## Che cosa serve
 - Una PS Vita o PS TV con HENkaku/Ensō e [VitaShell](https://github.com/TheOfficialFloW/VitaShell).
@@ -11,18 +14,32 @@ passa alla parte 2.
 - `libshacccg.suprx` in `ur0:data/`: si ottiene dalla propria console con [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D).
 - La propria copia Xbox del gioco, edizione **europea** (VU-052), come immagine `.xiso` o `.iso`. L'edizione USA non è supportata dal VPK.
 - Facoltativo: CapUnlocker. Se c'è, il gioco usa anche il quarto core.
+- Per estrarre i file dall'immagine: un computer Windows, macOS o Linux con [Python 3](https://www.python.org/downloads/).
 - Solo per creare il VPK: Linux (anche WSL) con Git, Python 3, rsync, CMake, Ninja, clang, il modulo Python `capstone` e [VitaSDK](https://vitasdk.org).
 
-## 1. Creare il VPK (sul computer)
-I comandi si lanciano dalla cartella del repository, uno alla volta. `$VITASDK` deve indicare la cartella di VitaSDK.
-
-Estrarre tutti i file dal disco:
+## 1. Estrarre i file dall'immagine (sul computer)
+1. Scaricare questo repository (**Code → Download ZIP**) ed estrarre lo ZIP.
+2. Mettere la propria immagine nella cartella del repository, quella che contiene `INSTALLAZIONE.md`.
+3. Aprire un terminale in quella cartella e lanciare il comando, con il nome della propria immagine al posto di `gioco.xiso`. Vale allo
+   stesso modo per `.iso` e `.xiso`:
 
 ```bash
 python3 -I spyro/estrai_xbe.py gioco.xiso --tutto
 ```
 
-Alla fine deve comparire `Edizione: Europa (con italiano)`. I file sono in `game/spyro/`.
+Su Windows, se `python3` non viene trovato:
+
+```bash
+py -I spyro/estrai_xbe.py gioco.xiso --tutto
+```
+
+Se il nome contiene spazi va tra virgolette: `"Spyro A Hero's Tail.iso"`.
+
+Alla fine deve comparire `Edizione: Europa (con italiano)`. I file estratti sono in `game/spyro/`; l'immagine non viene modificata.
+
+## 2. Creare il VPK (sul computer, Linux o WSL)
+Chi ha già il proprio VPK salta questa parte. I comandi si lanciano dalla cartella del repository, uno alla volta, dopo la parte 1.
+`$VITASDK` deve indicare la cartella di VitaSDK.
 
 Scaricare gli strumenti e tradurre il programma:
 
@@ -38,8 +55,9 @@ spyro/vita/setup.sh && spyro/vita/build.sh
 
 Il risultato è `work/spyro/vita/build/spyroaht.vpk`. È per uso personale: non va ridistribuito.
 
-## 2. Copiare i file del gioco sulla Vita
-Con VitaShell collegato via USB (SELECT) o FTP, copiare il contenuto di `game/spyro/` in `ux0:data/spyroaht/`:
+## 3. Copiare i file estratti sulla Vita
+Collegare la Vita con VitaShell (SELECT, via USB o FTP) e copiare il **contenuto** di `game/spyro/` in `ux0:data/spyroaht/`. Se quella
+cartella non c'è, crearla. Non vanno copiate la cartella `spyro` stessa né l'immagine. Deve risultare così:
 
 ```
 ux0:data/spyroaht/
@@ -58,7 +76,7 @@ ux0:data/spyroaht/
 I nomi e le cartelle devono restare questi. Sono necessari **tutti** i `Filelist.*` del disco: se ne manca uno, alcuni livelli o lingue si fermano.
 I filmati `.xmv` non servono, vengono saltati.
 
-## 3. Installare il VPK
+## 4. Installare il VPK
 1. Copiare `spyroaht.vpk` in una cartella qualunque di `ux0:`.
 2. In VitaShell selezionarlo, premere ✕ e confermare, anche all'avviso sui permessi estesi.
 3. Avviare **Spyro: A Hero's Tail** dalla schermata principale.
@@ -82,6 +100,9 @@ Nel file di testo `ux0:data/spyroaht/env.txt`, una per riga. Senza file vanno be
 | --- | --- |
 | VitaShell non installa il VPK | "Abilita homebrew non sicuri" attivo; spazio libero; VPK copiato per intero |
 | Il gioco si chiude o resta nero all'avvio | `libshacccg.suprx` in `ur0:data/`; `default.xbe` direttamente in `ux0:data/spyroaht/`, edizione europea |
+| Sulla Vita c'è solo la `.iso` o la `.xiso` | non funziona: estrarre i file (parte 1) e copiare quelli (parte 3) |
+| L'estrazione dice `non è un'immagine di un disco Xbox` | il file è compresso (`.zip`, `.7z`: aprirlo prima), rovinato o di un'altra console |
+| L'estrazione dice `Edizione: sconosciuta` | il disco non è tra quelli riconosciuti, o `default.xbe` è stato modificato |
 | Si ferma dopo i titoli o entrando in un livello | manca un `Filelist.*` o la copia è incompleta: confrontare le dimensioni con quelle sul computer |
 | Piccole pause o oggetti che compaiono in ritardo | shader nuovi, compilati la prima volta che servono; poi restano in memoria. Se il VPK è creato senza una raccolta di shader sono di più |
 | Rallentamenti | normali nelle zone più ricche, vedi lo stato nel [README](README.md) |
