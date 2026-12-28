@@ -9,7 +9,7 @@ a partire dalla tua copia, e compilato per la PS Vita.
 - Il primo VPK si gioca su una Vita vera, con fotogrammi "abbastanza buoni" secondo il proprietario. Difetti segnalati: fermi di oltre
   5 secondi a ogni effetto nuovo, colori sbagliati, superfici che vibrano.
 - Le correzioni di colori e vibrazioni, il 16:9 e i tasti PS Vita sono verificati su Linux, **non ancora sulla console**.
-- Shader già compilati nel VPK, contro i fermi: in prova.
+- Shader già compilati nel VPK, contro i fermi: in Vita3K nessuno da compilare fino alla partita; da provare sulla console.
 - La lingua segue quella della console: provato solo l'italiano.
 - Mancano i filmati. Provato solo l'inizio del gioco.
 
