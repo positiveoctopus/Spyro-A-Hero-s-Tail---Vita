@@ -1,0 +1,14 @@
+__pycache__/
+work/
+game/*
+!game/LEGGIMI.txt
+xbox_kernel.log
+*.vpk
+*.gxp
+shaders.bin
+*.xbe
+*.xiso
+*.iso
+*.suprx
+Filelist.*
+spyro_*.bin

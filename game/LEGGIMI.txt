@@ -1,0 +1,1 @@
+Metti qui la tua copia del gioco: game/spyro/default.xbe, game/spyro/BuildData/... Questa cartella non viene mai inviata a git.
