@@ -165,8 +165,8 @@ Confronto su Linux: con la formula precedente gli oggetti vicini alla telecamera
 un'altra corsa, un albero altrettanto vicino resta intero. I due percorsi non coincidono, quindi non è lo stesso fotogramma.
 
 **VPK del 2026-12-28 (terzo, 6.446.183 byte, SHA-256 `eb2ca66e...`)**: 71 shader pronti, rifatti perché il testo dei vertex shader è cambiato. In
-Vita3K, da memoria vuota fino a Riccone e oltre: nessuno da compilare, triangolo 3D presente. Sulla console:
-il proprietario conferma che il giro di 360 gradi è sparito; velocità non ancora misurata.
+Vita3K, da memoria vuota fino a Riccone e oltre: nessuno da compilare, triangolo 3D presente. Sulla console: vedi
+"Dopo la terza prova".
 
 I filmati `.xmv` (3 loghi e 4 video extra) restano saltati: deciso il 2026-12-28.
 
