@@ -6,12 +6,12 @@ a partire dalla tua copia, e compilato per la PS Vita.
 **In questo repository non ci sono il gioco, i suoi dati, il codice tradotto, gli shader o un VPK pronto.** Serve la propria copia Xbox.
 
 ## Stato (2026-12-28)
-- Il primo VPK si gioca su una Vita vera, con fotogrammi "abbastanza buoni" secondo il proprietario. Difetti segnalati: fermi di oltre
-  5 secondi a ogni effetto nuovo, colori sbagliati, superfici che vibrano.
-- Le correzioni di colori e vibrazioni, il 16:9 e i tasti PS Vita sono verificati su Linux, **non ancora sulla console**.
-- Shader già compilati nel VPK, contro i fermi: in Vita3K nessuno da compilare fino alla partita; da provare sulla console.
+- Si gioca su una Vita vera (due prove del proprietario). Nella seconda: rallentamenti in alcune zone e, in 16:9, pezzi dietro Spyro
+  corrotti per un attimo.
+- Le correzioni per questi due difetti e il tasto PlayStation 3D sopra i personaggi sono in corso di verifica, **non ancora sulla console**.
+- Shader già compilati nel VPK, contro i fermi a ogni effetto nuovo.
 - La lingua segue quella della console: provato solo l'italiano.
-- Mancano i filmati. Provato solo l'inizio del gioco.
+- I filmati `.xmv` (loghi e video extra) vengono saltati. Provato solo l'inizio del gioco.
 
 ## Come si usa
 Dettagli, verifiche e limiti: [`spyro/README.md`](spyro/README.md). In breve, su Linux con VitaSDK in `$VITASDK`:
