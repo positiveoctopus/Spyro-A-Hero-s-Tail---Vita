@@ -8,7 +8,8 @@ a partire dalla tua copia, e compilato per la PS Vita.
 ## Stato (2026-12-28)
 - Si gioca su una Vita vera (due prove del proprietario). Nella seconda: rallentamenti in alcune zone e, in 16:9, pezzi dietro Spyro
   corrotti per un attimo.
-- Le correzioni per questi due difetti e il tasto PlayStation 3D sopra i personaggi sono in corso di verifica, **non ancora sulla console**.
+- Le correzioni per questi due difetti e il tasto PlayStation 3D sopra i personaggi sono verificati su Linux e in
+  Vita3K (terzo VPK), **non ancora sulla console**.
 - Shader già compilati nel VPK, contro i fermi a ogni effetto nuovo.
 - La lingua segue quella della console: provato solo l'italiano.
 - I filmati `.xmv` (loghi e video extra) vengono saltati. Provato solo l'inizio del gioco.

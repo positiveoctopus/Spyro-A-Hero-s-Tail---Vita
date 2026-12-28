@@ -154,11 +154,20 @@ da compilare. Sulla console: 37 shader aggiunti dal pacchetto, 29 c'erano già, 
   thread che legge i comandi grafici (occupato al 100%, circa 50 ms per fotogramma). Una parte del tempo cresce con i vertici riletti per sapere
   se il test alfa serve (fino a 95.000 per fotogramma): la tabella che li ricorda aveva 4096 posti per circa 3500 valori vivi, che si
   cacciavano a vicenda. Ora ha 16384 posti e controlla meno campioni dei valori stabili. Su Linux, nella stessa zona della partita iniziale,
-  circa 1.100 vertici per fotogramma; in Vita3K con il VPK precedente erano 27.000. Quanto si guadagni sulla console **non è misurato**.
+  circa 1.100 vertici per fotogramma; in Vita3K con il VPK precedente erano 27.000. In Vita3K la quota di tempo di quel controllo
+  scende dal 3-5% a circa il 2% (scene simili, non identiche). Quanto si guadagni sulla console **non è misurato**.
 - **Pezzi corrotti dietro Spyro.** La profondità a W tagliava quasi subito i triangoli con un vertice dietro la telecamera. Ora il taglio
   avviene a 10 cm da chi guarda (`max(w - n, -w)` nei vertex shader).
 - **Tasto 3D sopra i personaggi**: `panel.edb` contiene già il triangolo PlayStation accanto alla Y; `spyro_file_read` (`src/buttons.c`)
   cambia il numero del modello nello script mentre il file viene letto. I file del gioco non vengono modificati.
+
+Confronto su Linux: con la formula precedente gli oggetti vicini alla telecamera avevano tagli netti e buchi; con la nuova, in
+un'altra corsa, un albero altrettanto vicino resta intero. I due percorsi non coincidono, quindi non è lo stesso fotogramma.
+
+**VPK del 2026-12-28 (terzo, 6.446.183 byte, SHA-256 `eb2ca66e...`)**: 71 shader pronti, rifatti perché il testo dei vertex shader è cambiato. In
+Vita3K, da memoria vuota fino a Riccone e oltre: nessuno da compilare, triangolo 3D presente. Sulla console: da provare.
+
+I filmati `.xmv` (3 loghi e 4 video extra) restano saltati: deciso il 2026-12-28.
 
 **Aperto**: in una corsa automatica in Vita3K (6-9 fotogrammi al secondo) Spyro è uscito dalla mappa vicino a una cornice di roccia ed è caduto
 senza fine. Non mancavano file. La stessa sequenza su Linux, a velocità normale, è andata bene e il proprietario non l'ha mai visto sulla
@@ -208,7 +217,6 @@ esclusa: chiama l'originale. Il profilo si rifà con `cmake -DTRAIN=ON` (`vita/p
 ## Prossimi passi
 1. Terza prova sulla console: zone lente (con `DAH2_PROF_SECS=20` in `env.txt` il registro dice in quali fasi va il tempo), pezzi corrotti.
 2. Raccogliere gli shader degli altri livelli dalla console.
-3. Filmati.
 
 ## Licenze
 In questo repository non c'è codice di spyro-aht-pc: viene scaricato in `work/`. Ciò che ne deriverà (renderer, avvio)
