@@ -1,8 +1,8 @@
 # Spyro: A Hero's Tail (Xbox) su PS Vita: port in corso
 
 Stato: **il gioco parte e si gioca su una Vita vera** (tre prove del proprietario, 2026-12-28). Nella terza: 30-40 fotogrammi al
-secondo, 23 nella zona più lenta, e Spyro che a volte gira su se stesso prima di andare avanti. Le correzioni qui sotto ("Dopo la terza prova") sono provate su Linux e in
-Vita3K, **non ancora sulla console**.
+secondo, 23 nella zona più lenta, e Spyro che a volte gira su se stesso prima di andare avanti. Con il quarto VPK il giro è sparito (confermato sulla
+console); la velocità delle altre modifiche è da misurare.
 
 ## Perché questo gioco
 - Esiste già un port PC per ricompilazione statica della versione Xbox:
@@ -165,7 +165,8 @@ Confronto su Linux: con la formula precedente gli oggetti vicini alla telecamera
 un'altra corsa, un albero altrettanto vicino resta intero. I due percorsi non coincidono, quindi non è lo stesso fotogramma.
 
 **VPK del 2026-12-28 (terzo, 6.446.183 byte, SHA-256 `eb2ca66e...`)**: 71 shader pronti, rifatti perché il testo dei vertex shader è cambiato. In
-Vita3K, da memoria vuota fino a Riccone e oltre: nessuno da compilare, triangolo 3D presente. Sulla console: da provare.
+Vita3K, da memoria vuota fino a Riccone e oltre: nessuno da compilare, triangolo 3D presente. Sulla console:
+il proprietario conferma che il giro di 360 gradi è sparito; velocità non ancora misurata.
 
 I filmati `.xmv` (3 loghi e 4 video extra) restano saltati: deciso il 2026-12-28.
 
@@ -200,7 +201,8 @@ Verifiche su Linux, nella stessa partita:
 **Quanto guadagni la console non è ancora misurato.**
 
 **VPK del 2026-12-28 (quarto, 6.457.089 byte, SHA-256 `87d40321...`)**: 110 shader pronti. In Vita3K, con la memoria degli shader vuota, fino a Riccone e al primo livello giocabile:
-nessuno da compilare. Sulla console: da provare.
+nessuno da compilare. Sulla console:
+il proprietario conferma che il giro di 360 gradi è sparito; velocità non ancora misurata.
 
 ## Funzioni native e ottimizzazione
 Come per PMW2: si misura dove va il tempo, si riscrivono a mano in C e NEON le funzioni che pesano, si verifica che diano gli stessi bit.

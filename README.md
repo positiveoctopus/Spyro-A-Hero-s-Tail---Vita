@@ -5,16 +5,18 @@ a partire dalla tua copia, e compilato per la PS Vita.
 
 **In questo repository non ci sono il gioco, i suoi dati, il codice tradotto, gli shader o un VPK pronto.** Serve la propria copia Xbox.
 
+**➜ [Guida all'installazione](INSTALLAZIONE.md)**: requisiti, file del gioco, VPK, impostazioni, problemi comuni.
+
 ## Stato (2026-12-28)
 - Si gioca su una Vita vera (tre prove del proprietario). Nella terza: 30-40 fotogrammi al secondo, 23 nella zona più lenta.
-- Quarto VPK, verificato su Linux e in Vita3K, **non ancora sulla console**: meno lavoro nelle zone lente, niente più giro di 360 gradi
-  prima di andare avanti, "PlayStation Vita" al posto di "Xbox" nei testi, 110 shader pronti.
+- Quarto VPK: il giro di 360 gradi prima di andare avanti è **sparito, confermato sulla console**. Contiene anche meno lavoro nelle zone
+  lente (guadagno non ancora misurato sulla console), "PlayStation Vita" al posto di "Xbox" nei testi e 110 shader pronti.
 - Shader già compilati nel VPK, contro i fermi a ogni effetto nuovo.
 - La lingua segue quella della console: giocato solo in italiano.
 - I filmati `.xmv` (loghi e video extra) vengono saltati. Provato solo l'inizio del gioco.
 
 ## Come si usa
-Dettagli, verifiche e limiti: [`spyro/README.md`](spyro/README.md). In breve, su Linux con VitaSDK in `$VITASDK`:
+Passo per passo: [`INSTALLAZIONE.md`](INSTALLAZIONE.md). Dettagli tecnici, verifiche e limiti: [`spyro/README.md`](spyro/README.md). In breve, su Linux con VitaSDK in `$VITASDK`:
 
 ```bash
 python3 -I spyro/estrai_xbe.py gioco.xiso --tutto
