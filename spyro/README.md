@@ -198,6 +198,33 @@ Verifiche su Linux, nella stessa partita:
   semplificati (65-66 dimostrati). Prima (720.896 disegni) nessuna differenza rispetto all'analisi completa.
 - Testi: sostituiti in tutte e sei le lingue (4 frasi, 3 in tedesco), guardati a schermo in italiano.
 
+## Dopo la quarta prova sulla console
+Registro della quarta prova: 28-29 fotogrammi al secondo nella zona pesante (circa 500-620 disegni). Il limite ora è il **chip grafico**: 300
+fotogrammi su 300 in ritardo con il chip ancora sul fotogramma prima, e il thread dei comandi fermo 23-24 ms ad aspettarlo. Il proprietario
+segnala che a volte il gioco va "al rallentatore" con fotogrammi al secondo non bassi.
+
+- **Rallentatore.** `sub_001B92A0` calcola il passo di tempo da una media dei fotogrammi *al secondo* (un decimo della differenza ogni
+  fotogramma). Se i fotogrammi durano a turno 1 e 2 refresh la media dice 45, ma sono 40: il gioco va più piano dell'orologio. Ora si fa la
+  media del *tempo*, e quello rimasto indietro si recupera poco alla volta (`step_from` in `src/native.c`). Un fotogramma di oltre 0,1 s (un
+  caricamento) non si recupera; sotto i 12 al secondo il gioco rallenta. `SPYRO_TIME=xbox`: come il gioco. Il registro lo misura: `[TIME]`.
+- **Due viaggi a vuoto del chip.** Il gioco pulisce lo schermo, disegna la mappa delle ombre e poi la scena: il chip salvava e ricaricava
+  colore e profondità di uno schermo vuoto. La pulizia ora aspetta la scena, insieme al riquadro che azzera la trasparenza (`gpu_clear_fold`).
+  Dopo il bagliore non si ricarica più la profondità: seguono solo gli indicatori, tutti sul piano più vicino (99.000 disegni guardati). Sono
+  due ottimizzazioni del porting di FIFA Street 2, spente qui dal limite di 1280 pixel. Là il primo viaggio costava circa 7 ms, misurati sulla
+  console. `FIFS_LAZYCLEAR=0`, `FIFS_GLOWDS=0`: come prima.
+- **Risoluzione dinamica.** Solo in larghezza, da 960 fino a 643 colonne, quando i fotogrammi sono in ritardo per colpa del chip.
+  C'era già, spenta. La larghezza cambia solo a una pulizia completa dello schermo (`rs_latch`): prima nei caricamenti restava una copia
+  spostata del logo. `RECOMP_GPU_RDYN=0`: sempre 960; `RECOMP_GPU_RDYN_MIN=0.8`: il minimo.
+- `FIFS_MSAA=0` spegne l'antialiasing 2x. Sulla console, in Spyro, il guadagno non è misurato.
+
+Verifiche:
+- Tempo, su Linux, stessa partita: il gioco faceva il 93-94% dell'orologio, ora il 100% (un tratto con caricamenti 104%, perché la misura
+  esclude i fotogrammi lunghi).
+- Vita3K, stessa scena (circa 660 disegni): da 8,5-9,6 a 10,7-11,6 fotogrammi al secondo; scene del chip da 11-12, di cui 3 con profondità
+  ricaricata, a 10-11 e nessuna. È un disegnatore software: **non dice quanto si guadagna sulla console**.
+- Immagini guardate: titolo, menu, caricamenti e primo filmato in Vita3K; anche su Linux, con la larghezza che cambia ogni secondo.
+- Nella zona con il gioco al 97% del suo core (circa 300 disegni, 35 al secondo) il chip non è il solo limite: lì il guadagno sarà minore.
+
 **Quanto guadagni la console non è ancora misurato.**
 
 **VPK del 2026-12-28 (quarto, 6.457.089 byte, SHA-256 `87d40321...`)**: 110 shader pronti. In Vita3K, con la memoria degli shader vuota, fino a Riccone e al primo livello giocabile:

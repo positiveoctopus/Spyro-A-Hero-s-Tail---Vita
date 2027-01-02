@@ -1,5 +1,5 @@
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/CMakeLists.txt tree/CMakeLists.txt
---- base/CMakeLists.txt	2026-12-28 15:02:41.434767141 +0000
+--- base/CMakeLists.txt	2027-01-02 11:27:38.719854207 +0000
 +++ tree/CMakeLists.txt	2026-12-28 11:26:44.590950818 +0000
 @@ -1,4 +1,4 @@
 -# FIFA Street (Xbox) for the PS Vita. Derived from DestroyAllHumans2-Vita's build (MIT).
@@ -49,7 +49,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  	FILE ${ART}/bg.png sce_sys/livearea/contents/bg.png
  	FILE ${ART}/startup.png sce_sys/livearea/contents/startup.png
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_bridge.c tree/ext/src/kernel/kernel_bridge.c
---- base/ext/src/kernel/kernel_bridge.c	2026-12-28 15:02:41.438091050 +0000
+--- base/ext/src/kernel/kernel_bridge.c	2027-01-02 11:27:38.730074844 +0000
 +++ tree/ext/src/kernel/kernel_bridge.c	2026-12-28 13:14:43.908225596 +0000
 @@ -3882,6 +3882,7 @@
      {
@@ -70,7 +70,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          BRIDGE_MEM32(out_va +  4) = 0;
          BRIDGE_MEM32(out_va +  8) = (uint32_t)size.LowPart;  /* PartitionLength */
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_file.c tree/ext/src/kernel/kernel_file.c
---- base/ext/src/kernel/kernel_file.c	2026-12-28 15:02:41.438761569 +0000
+--- base/ext/src/kernel/kernel_file.c	2027-01-02 11:27:38.730515950 +0000
 +++ tree/ext/src/kernel/kernel_file.c	2026-12-28 01:01:44.921967983 +0000
 @@ -16,6 +16,7 @@
  
@@ -129,7 +129,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              IoStatusBlock->Information = sizeof(XBOX_FILE_FS_SIZE_INFORMATION);
              return STATUS_SUCCESS;
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_hal.c tree/ext/src/kernel/kernel_hal.c
---- base/ext/src/kernel/kernel_hal.c	2026-12-28 15:02:41.439057316 +0000
+--- base/ext/src/kernel/kernel_hal.c	2027-01-02 11:27:38.730596185 +0000
 +++ tree/ext/src/kernel/kernel_hal.c	2026-12-28 11:21:12.234492204 +0000
 @@ -734,6 +734,8 @@
          *Result = AV_PACK_HDTV
@@ -141,7 +141,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
           * | HDTV-mode bits 0xE0000 | refresh), e.g. 0x00400101 for the
           * composite cable a retail console ships with. */
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_path.c tree/ext/src/kernel/kernel_path.c
---- base/ext/src/kernel/kernel_path.c	2026-12-28 15:02:41.439315158 +0000
+--- base/ext/src/kernel/kernel_path.c	2027-01-02 11:27:38.730717605 +0000
 +++ tree/ext/src/kernel/kernel_path.c	2026-12-28 00:56:59.611845975 +0000
 @@ -523,6 +523,75 @@
          xbox_log(XBOX_LOG_WARN, XBOX_LOG_PATH, "mkdir %s: %s", tmp, strerror(errno));
@@ -327,7 +327,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
           * [FILE] status line can be paired with what was opened. */
          {
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/kernel_xbox.c tree/ext/src/kernel/kernel_xbox.c
---- base/ext/src/kernel/kernel_xbox.c	2026-12-28 15:02:41.439515552 +0000
+--- base/ext/src/kernel/kernel_xbox.c	2027-01-02 11:27:38.730922434 +0000
 +++ tree/ext/src/kernel/kernel_xbox.c	2026-12-28 11:21:12.233895683 +0000
 @@ -141,7 +141,7 @@
          /* fifastreet: the console's own (system.c) */
@@ -354,8 +354,8 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              if (Type) *Type = 4; /* REG_DWORD */
              if (ResultLength) *ResultLength = sizeof(ULONG);
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/nv2a_gpu_gl.inc tree/ext/src/kernel/nv2a_gpu_gl.inc
---- base/ext/src/kernel/nv2a_gpu_gl.inc	2026-12-28 15:02:41.439804083 +0000
-+++ tree/ext/src/kernel/nv2a_gpu_gl.inc	2026-12-28 14:30:45.650350763 +0000
+--- base/ext/src/kernel/nv2a_gpu_gl.inc	2027-01-02 11:27:38.731190411 +0000
++++ tree/ext/src/kernel/nv2a_gpu_gl.inc	2027-01-02 11:18:18.860580441 +0000
 @@ -270,7 +270,7 @@
  #endif
  static int s_opaque_now;           // fifastreet: this draw blends by its alpha, and its alpha is 1 everywhere
@@ -365,7 +365,26 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  static uint32_t s_range_hits, s_range_scans, s_range_changed;      /* vertex range scan cache */
  static uint32_t s_slm_hits, s_slm_miss;                            /* alpha slice memo */
  static uint32_t s_range_verts;                                     /* vertices scanned */
-@@ -1632,7 +1632,10 @@
+@@ -1564,6 +1564,7 @@
+     int tw, th;             /* the GL texture's size (render scale, below) */
+     int cw, ch;             /* the part of it the last frame drew into (dynamic resolution) */
+     uint32_t rs_gen;        /* the render scale it was made for */
++    int kw;                 // spyro: how many of its columns are used (dynamic resolution), from its last full clear on. 0: all
+     // fifastreet: draws into it this frame and the one before; the wide back buffer that stands for it (below)
+     uint32_t last_read;     // fifastreet: the last frame it was sampled or shown (gpu_rt_forget)
+     uint32_t n_draws, n_draws_before, alias_va, alias_frame, alias_split, clear_due, clear_color;   // (n_draws: the ones that are not copies of the back buffer)
+@@ -1607,8 +1608,8 @@
+      * RECOMP_GPU_RSCALE=1 (and RECOMP_GPU_RDYN=0) for the old 640x480. */
+     if (!e) {
+         e = "native";
+-        // fifastreet: off, always 960 columns (it narrowed close-ups and replays down to 643)
+-        if (!getenv("RECOMP_GPU_RDYN")) setenv("RECOMP_GPU_RDYN", "0", 0);
++        // spyro: on. In the heavy places every frame was late with the chip behind (boot.log of the fourth VPK)
++        if (!getenv("RECOMP_GPU_RDYN")) setenv("RECOMP_GPU_RDYN", "1", 0);
+         if (!getenv("RECOMP_GPU_RDYN_MIN")) setenv("RECOMP_GPU_RDYN_MIN", "0.67", 0);
+     }
+ #endif
+@@ -1632,7 +1633,10 @@
                  (double)s_rs_x, (double)s_rs_y, (int)(640 * s_rs_x + 0.5f), (int)(480 * s_rs_y + 0.5f),
                  s_rs_dyn ? "; dynamic width on" : "");
  }
@@ -377,7 +396,21 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  /* the frame just handed over: was the GPU still busy with the one before? */
  extern int nv2a_gpu_behind(void) __attribute__((weak));
  /* build 105: the settings screen's switch (dah2_settings.c) */
-@@ -1973,7 +1976,7 @@
+@@ -1776,11 +1780,8 @@
+ static void rs_view(GpuRT *rt)
+ {
+     int cw = rt->tw, ch = rt->th;
+-    if (rs_screen(rt->w) && s_rs_k < 1.0f) {
+-        cw = ((int)(rt->tw * s_rs_k) + 16) & ~31;
+-        if (cw > rt->tw) cw = rt->tw;
+-        if (cw < 64) cw = 64;
+-    }
++    // spyro: not s_rs_k itself: the loading screens go on with the picture already there, which another width would move
++    if (rs_screen(rt->w) && rt->kw && rt->kw < cw) cw = rt->kw;
+     rt->cw = cw; rt->ch = ch;
+     gpu_viewport(0, 0, cw, ch);
+     if (s_gpu.clip_x == 0 && s_gpu.clip_y == 0 && (int)s_gpu.clip_w >= rt->lw && (int)s_gpu.clip_h >= rt->h)
+@@ -1973,7 +1974,7 @@
              // screen's width, not twice it: half the pixels to fill, to store and to filter down. FIFS_SSAA=1: as the title asks
              static int ssaa = -1;
              if (ssaa < 0) { const char *e = getenv("FIFS_SSAA"); ssaa = e && e[0] == '1'; }
@@ -386,7 +419,15 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          }
  #endif
          rt->th = rs_screen(rt->w) ? (int)((float)rt->h * s_rs_y + 0.5f) : rt->h;
-@@ -2040,7 +2043,7 @@
+@@ -2030,6 +2031,7 @@
+ static struct { GpuRT *rt; uint32_t va, param, color, zs, zf; } s_cl_due;
+ static GpuRT *s_rt_bound;              // (the target the last bind left)
+ static void gpu_clear_due(GpuRT *rt);
++static int gpu_clear_fold(void);
+ 
+ // A new match: the title makes its targets again at other addresses, and the ones of the match before (5 to 6 MB the 640x480
+ // one, with its depth) were never let go. A texture put where one of them was would be drawn with its old picture, too. Not
+@@ -2040,7 +2042,7 @@
  	{ const char *e = getenv("FIFS_RT_KEEP"); if (e && e[0] == '1') return; }
  	for (i = 0; i < s_nrts; i++) {
  		GpuRT *rt = &s_rts[i];
@@ -395,7 +436,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  		glDeleteFramebuffers(1, &rt->fbo);
  		glDeleteTextures(1, &rt->tex);
  		gpu_tb_forget();
-@@ -2150,8 +2153,8 @@
+@@ -2150,8 +2152,8 @@
          static int half = -1;
          const uint32_t aa = (s_gpu.format >> 12) & 0xF;
          if (half < 0) { const char *e = getenv("FIFS_HALFW"); half = e ? atoi(e) : 2; }
@@ -406,7 +447,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              static uint32_t said;
              if (said != (aa << 16 | (uint32_t)rt->lw)) {
                  said = aa << 16 | (uint32_t)rt->lw;
-@@ -2728,6 +2731,18 @@
+@@ -2728,6 +2730,18 @@
          uint32_t block = d3d8_format_dxt_block_bytes(t->color);
          if (dxt_ok < 0)
              dxt_ok = !getenv("RECOMP_GPU_NO_DXT") && !getenv("RECOMP_TEX_DUMP");
@@ -425,7 +466,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          if (block && dxt_ok && !s_dxt_broken) {
              GLenum ifmt = t->color == 0x0C ? GL_COMPRESSED_RGBA_S3TC_DXT1_EXT
                          : t->color == 0x0E ? GL_COMPRESSED_RGBA_S3TC_DXT3_EXT
-@@ -3843,7 +3858,7 @@
+@@ -3843,7 +3857,7 @@
          // fifastreet: the pitch register says something only of the linear formats. The title leaves another value in it when the
          // match begins: all of its textures were taken for new ones there, uploaded again (350 ms) and their HD pictures read again
          const uint32_t pitch = tex_size_from_format(t->color) ? 0 : t->pitch;
@@ -434,7 +475,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          int si = slot[sk] - 1;
  #define GPU_TEX_MATCH(c) ((c)->va == t->offset && (c)->fmt == t->color && (c)->w == t->width \
              && (c)->h == t->height && (c)->pitch == pitch && (c)->palette == (t->color == 0x0B ? t->palette : 0) \
-@@ -4084,8 +4099,8 @@
+@@ -4084,8 +4098,8 @@
      "varying vec4 v_t0; varying vec4 v_t1; varying vec4 v_t2; varying vec4 v_t3;\n"
      "void main() {\n"
      "  float w = a_pos.w;\n"
@@ -445,7 +486,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      "  v_d0 = a_d0; v_d1 = a_d1; v_fog = a_fog;\n"
      "  v_t0 = vec4(a_t0.xy*u_tsv[0].xy, a_t0.zw); v_t1 = vec4(a_t1.xy*u_tsv[1].xy, a_t1.zw);\n"
      "  v_t2 = vec4(a_t2.xy*u_tsv[2].xy, a_t2.zw); v_t3 = vec4(a_t3.xy*u_tsv[3].xy, a_t3.zw);\n"
-@@ -4870,7 +4885,7 @@
+@@ -4870,7 +4884,7 @@
      if (keep < 0) { const char *e = getenv("FIFS_RESOLVE"); keep = e && e[0] == '1'; }
      if (keep || !s_gpu.color_offset || s_gpu.zeta_offset) return NULL;
      rt = gpu_rt_find(dma_resolve(s_gpu.color_offset));
@@ -454,7 +495,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          return NULL;
      return rt;
  }
-@@ -4878,6 +4893,26 @@
+@@ -4878,6 +4892,26 @@
  
  // fifastreet: the reference of the alpha test. The title's cut-outs (fences, nets) blend with what is behind and drop
  // what is under half opaque: FIFS_AREF=<n> (a test) drops only what is under n, for a softer edge
@@ -481,16 +522,18 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  static inline uint32_t gpu_alpha_ref(void)
  {
      static int cap = -1;
-@@ -4898,7 +4933,7 @@
+@@ -4898,8 +4932,8 @@
  {
      static int on = -1;
      const uint32_t df = s_gpu.blend_dfactor;
 -    if (rt->w < 1024 || !s_gpu.blend_enable || (df != 0x8001 && df != GL_ONE) || !s_gpu.zeta_offset || s_sv_alias
-+    if (rt->w < RT_WIDE || !s_gpu.blend_enable || (df != 0x8001 && df != GL_ONE) || !s_gpu.zeta_offset || s_sv_alias
-         || (s_gpu.depth_test && s_gpu.depth_func != 0x207) || s_gpu.depth_mask || s_gpu.alpha_test || !s_gpu.texs[0].valid)
+-        || (s_gpu.depth_test && s_gpu.depth_func != 0x207) || s_gpu.depth_mask || s_gpu.alpha_test || !s_gpu.texs[0].valid)
++    if (!rs_screen(rt->w) || !s_gpu.blend_enable || (df != 0x8001 && df != GL_ONE) || !s_gpu.zeta_offset || s_sv_alias
++        || (s_gpu.depth_test && s_gpu.depth_func != 0x207) || s_gpu.depth_mask || (s_gpu.alpha_test && rt->w >= RT_WIDE) || !s_gpu.texs[0].valid)
          return;
      if (s_gpu.stencil_enable && (s_st_bits & s_gpu.stencil_fmask)) return;
-@@ -5054,7 +5089,7 @@
+     {   // the picture it adds: one of the small targets
+@@ -5054,7 +5088,7 @@
  #if defined(__vita__)
      if (s_gpu.texs[0].valid && (rt = front_idle()) != NULL) {
          GpuRT *from = gpu_rt_find(s_gpu.texs[0].offset);
@@ -499,7 +542,17 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              rt->alias_va = from->va;
              rt->alias_frame = rt->last_frame = s_gpu_frame;
              rt->clear_due = 0;
-@@ -5137,9 +5172,9 @@
+@@ -5064,6 +5098,9 @@
+     }
+ #endif
+     const uint32_t switches = s_fbo_switches;
++#if defined(__vita__)
++    if (s_cl_due.rt && gpu_clear_fold()) return NULL;
++#endif
+     rt = gpu_bind_surface(1);
+     GPU_T_ADD(tp, s_t_surf);
+     GPU_PH(GPU_PH_TEX);
+@@ -5137,9 +5174,9 @@
          // for the front one, at the flip and wherever it is sampled: one scene less a frame. FIFS_RESOLVE=1: copy
          static int keep = -1;
          if (keep < 0) { const char *e = getenv("FIFS_RESOLVE"); keep = e && e[0] == '1'; }
@@ -511,7 +564,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
                  if (!rt->n_draws_before) {      // (nothing but such copies went into it the last time)
                      rt->alias_va = from->va;
                      rt->alias_frame = s_gpu_frame;
-@@ -5376,6 +5411,13 @@
+@@ -5376,6 +5413,13 @@
          }
          if (dt && s_gls.df != df) { glDepthFunc((GLenum)df); s_gls.df = df; }
          dm = (!s_gv_screen && s_gpu.depth_mask) ? 1 : 0;
@@ -525,7 +578,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          if (s_gls.dm != dm) { glDepthMask(dm ? GL_TRUE : GL_FALSE); s_gls.dm = dm; }
          cm = ((s_gpu.color_mask >> 16) & 0xFF ? 1 : 0) | ((s_gpu.color_mask >> 8) & 0xFF ? 2 : 0)
             | (s_gpu.color_mask & 0xFF ? 4 : 0) | ((s_gpu.color_mask >> 24) & 0xFF ? 8 : 0);
-@@ -5471,17 +5513,8 @@
+@@ -5471,17 +5515,8 @@
                       * vertex program). Tried for the player's dark collar, which turned out to be the glow
                       * pass's alpha test (gpu_glow_pass_dead), not depth. RECOMP_GPU_DECAL_BIAS=factor,units
                       * turns it on (negative = pushed away instead). */
@@ -545,7 +598,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
                      if (!po && !s_sv_alias && dt && df == GL_LEQUAL && !dm && s_gpu.blend_enable && !s_gv_screen
                          && (dc_f > 0.0f || dc_u > 0.0f))
                          po = 3;
-@@ -5521,6 +5554,23 @@
+@@ -5521,6 +5556,23 @@
      return rt;
  }
  
@@ -569,7 +622,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  static void gpu_set_uniforms(GpuLocs *l, const GpuRT *rt, float ts[4][4])
  {
      float u[30][4];
-@@ -5550,7 +5600,7 @@
+@@ -5550,7 +5602,7 @@
          raw[16] = s_gpu.rc.final_c0; raw[17] = s_gpu.rc.final_c1;
          raw[18] = s_kblend == 2 ? s_kb_c : s_gpu.fog_color;
          raw[19] = (s_kblend == 1 ? s_kb_c | 0x80000000u : s_kblend == 2 ? 0x40000000u : gpu_alpha_ref()) | zf << 8;
@@ -578,7 +631,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          memcpy(raw + 21, s_gpu.fog_param, 8);
          raw[23] = (uint32_t)rt->lw | (uint32_t)rt->h << 16;
          memcpy(raw + 24, ts, 64);
-@@ -5559,7 +5609,7 @@
+@@ -5559,7 +5611,7 @@
          memcpy(l->raw, raw, sizeof raw);
      }
      u[0][0] = 2.0f / (float)rt->lw; u[0][1] = 2.0f / (float)rt->h;
@@ -587,7 +640,29 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      for (st = 0; st < 8; st++) {
          nv2a_rc_unpack(s_gpu.rc.factor0[st], u[1 + st]);
          nv2a_rc_unpack(s_gpu.rc.factor1[st], u[9 + st]);
-@@ -5791,7 +5841,7 @@
+@@ -5778,6 +5830,17 @@
+     rs_view(rt);
+ }
+ 
++// spyro: the dynamic width changes here, where nothing of the picture stays
++static void rs_latch(uint32_t param)
++{
++    GpuRT *t;
++    if ((param & 0xF0) != 0xF0 || !s_gpu.color_offset || s_gpu.clip_x || s_gpu.clip_y) return;
++    t = gpu_rt_find(dma_resolve(s_gpu.color_offset));
++    if (!t || !t->tex || !rs_screen(t->w) || (int)s_gpu.clip_w < t->lw || (int)s_gpu.clip_h < t->h) return;
++    t->kw = s_rs_k < 1.0f ? ((int)((float)t->tw * s_rs_k) + 16) & ~31 : 0;
++    if (t->kw && t->kw < 64) t->kw = 64;
++}
++
+ /* CLEAR_SURFACE: colour (bits 4-7), depth (0) and stencil (1), inside the
+  * clip rectangle. */
+ static void gpu_clear(uint32_t param)
+@@ -5788,10 +5851,11 @@
+     gpu_flush();
+     if (!gpu_ready) gpu_init();
+     if (!gpu_ready) return;
++    rs_latch(param);
  #if defined(__vita__)
      if ((param & 0xF0) == 0xF0 && (rt = front_idle()) != NULL) {
          rt->clear_due = 1;
@@ -596,12 +671,25 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          s_gpu.clears++;
          return;
      }
-@@ -5806,11 +5856,11 @@
+@@ -5803,14 +5867,24 @@
+         // from it or the frame is shown. FIFS_LAZYCLEAR=0: at once
+         static int lazy = -1;
+         if (lazy < 0) { const char *e = getenv("FIFS_LAZYCLEAR"); lazy = !(e && e[0] == '0'); }
++        // spyro: it clears the colour, zeroes the alpha with a quad over all of it (gpu_clear_fold), clears the depth, and only then draws
++        // its shadow map: all three wait
++        if (lazy && s_cl_due.rt && (param & 0xF3) == 3 && s_gpu.color_offset && dma_resolve(s_gpu.color_offset) == s_cl_due.va
++            && s_gpu.zeta_offset && s_cl_due.rt->zva == dma_resolve(s_gpu.zeta_offset) && !s_gpu.clip_x && !s_gpu.clip_y
++            && (int)s_gpu.clip_w >= s_cl_due.rt->lw && (int)s_gpu.clip_h >= s_cl_due.rt->h) {
++            s_cl_due.param |= 3; s_cl_due.zs = s_gpu.zstencil_clear; s_cl_due.zf = zf;
++            s_gpu.clears++;
++            note_drawn();
++            return;
++        }
          if (lazy && (param & 0xF0) == 0xF0 && s_gpu.color_offset && s_gpu.zeta_offset && !s_gpu.clip_x && !s_gpu.clip_y) {
              const uint32_t va = dma_resolve(s_gpu.color_offset);
              GpuRT *t = gpu_rt_find(va);
 -            if (t && t->tex && t->fbo && t->w >= 1024 && rs_screen(t->w) && (int)s_gpu.clip_w >= t->lw && (int)s_gpu.clip_h >= t->h
-+            if (t && t->tex && t->fbo && t->w >= RT_WIDE && rs_screen(t->w) && (int)s_gpu.clip_w >= t->lw && (int)s_gpu.clip_h >= t->h
++            if (t && t->tex && t->fbo && rs_screen(t->w) && (int)s_gpu.clip_w >= t->lw && (int)s_gpu.clip_h >= t->h
                  && t->zva == dma_resolve(s_gpu.zeta_offset) && t->zva != va) {
                  if ((param & 3) == 3) gpu_glow_unswap(t);
                  s_cl_due.rt = t; s_cl_due.va = va; s_cl_due.param = param;
@@ -610,7 +698,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
                  if (s_plog) fprintf(stderr, "[PASS] f%u clear %02X rt %08X waits\n", s_gpu_frame, param, va);
                  s_gpu.clears++;
                  note_drawn();
-@@ -5831,7 +5881,7 @@
+@@ -5831,7 +5905,7 @@
      }
      if (param & 0xF0) {
          float c[4];
@@ -619,7 +707,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          glColorMask((param & 0x20) != 0, (param & 0x40) != 0, (param & 0x80) != 0, (param & 0x10) != 0);
          glClearColor(c[0], c[1], c[2], c[3]);
          bits |= GL_COLOR_BUFFER_BIT;
-@@ -6415,10 +6465,10 @@
+@@ -6415,10 +6489,10 @@
  #endif
              s_t_vsh = s_t_prep = s_t_tex = s_t_unif = s_t_attr = s_t_draw = s_t_flip = s_t_flush = 0;
              if (frames && s_at_tested)
@@ -632,7 +720,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              if (frames && s_at_glow)
                  fprintf(stderr, "[FPS]   glow passes drawn without an alpha test that discards them whole: %.2f/frame\n",
                          (double)s_at_glow / frames);
-@@ -6438,7 +6488,7 @@
+@@ -6438,7 +6512,7 @@
              }
              shc_report();          /* build 130 */
              s_at_tested = s_at_skip_blend = s_at_skip_proof = 0;
@@ -641,7 +729,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              s_range_scans = s_range_hits = s_range_changed = 0; s_slm_hits = s_slm_miss = 0; s_range_verts = 0;
              if (s_tframes) {
                  double f2 = (double)s_tframes * 1000.0;
-@@ -6812,8 +6862,8 @@
+@@ -6812,8 +6886,8 @@
                   (used_in & 2u) ? "V1" : "vec4(0.0)");
      sb_add(&b, "  v_fog = u_fogp.x > 0.5 ? clamp(f, 0.0, 1.0) : 1.0;\n"); if (vend) vsh_end_text(&b); else sb_add(&b,
                 "  float w = oPos.w;\n"
@@ -652,7 +740,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
                 "%s"
                 "  v_d0 = oD0; v_d1 = oD1;\n"
                 "  v_t0 = vec4(oT0.xy*u_tsv[0].xy, oT0.zw); v_t1 = vec4(oT1.xy*u_tsv[1].xy, oT1.zw);\n"
-@@ -7130,11 +7180,14 @@
+@@ -7130,11 +7204,14 @@
      return viv_sane(viv(lo, hi));
  }
  static VIv s_vin[16][4];          /* this draw's input ranges, filled on demand */
@@ -670,7 +758,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  static uint32_t s_vin_have[16];
  static int s_vin_noscan;          /* inputs read as unknown, without scanning (first try) */
  static int s_at_reference;        /* debug (RECOMP_ATEST_VERIFY): the plain analysis, for comparison */
-@@ -7185,29 +7238,38 @@
+@@ -7185,29 +7262,38 @@
       * values so a rewritten buffer is scanned again. On the Vita a scan is
       * one cache miss per vertex -- thousands per alpha-tested draw. */
      {
@@ -719,7 +807,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
                      s_range_hits++;
                      s_vin[n][comp] = e->r;
                      return e->r;
-@@ -7217,10 +7279,11 @@
+@@ -7217,10 +7303,11 @@
              }
              if (!e->used) break;
          }
@@ -733,7 +821,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          s_range_verts += cnt;
  #if !defined(__vita__)
          {   static int dbg = -1; static uint32_t lastf, nf;
-@@ -7229,7 +7292,7 @@
+@@ -7229,7 +7316,7 @@
                  if (lastf != s_gpu_frame) { lastf = s_gpu_frame; nf = 0; }
                  if (nf++ < 12)
                      fprintf(stderr, "[RANGE] f%u miss key %08X %08X %u %u inline %d chk %08X slot %u used %d\n",
@@ -742,7 +830,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              }
          }
  #endif
-@@ -7272,7 +7335,8 @@
+@@ -7272,7 +7359,8 @@
          RangeEnt *e = s_range_pending;
          e->used = 1;
          memcpy(e->key, s_range_key, sizeof e->key);
@@ -752,7 +840,37 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          e->r = s_vin[n][comp];
          s_range_pending = NULL;
          s_range_scans++;
-@@ -7926,8 +7990,13 @@
+@@ -7818,6 +7906,29 @@
+         || (func == 5 && (qlo > (float)ref || qhi < (float)ref));
+ }
+ 
++// spyro: a quad over the whole surface whose clear still waits, that only writes alpha = its own alpha squared, with an alpha that can be
++// nothing but 0 (the vertices' is 0, whatever the texture holds): the clear does it. Anything else is drawn, after the clear
++#if defined(__vita__)
++static int gpu_clear_fold(void)
++{
++    Nv2aVshOutput o;
++    AIv a;
++    int k;
++    static uint32_t told;
++    if (s_gpu.color_mask != 0x01000000u || s_gpu.idx_count != 4 || !s_gpu.rc_seen || !s_gpu.color_offset || dma_resolve(s_gpu.color_offset) != s_cl_due.va
++        || !s_gpu.blend_enable || s_gpu.blend_sfactor != 0x302 || s_gpu.blend_dfactor != 0 || s_gpu.blend_equation != 0x8006
++        || s_gpu.depth_test || s_gpu.stencil_enable || (s_gpu.alpha_test && (s_gpu.alpha_func & 7) != 7) || !gpu_glow_covers(s_cl_due.rt))
++        return 0;
++    for (k = 0; k < 4; k++)
++        if (!transform_vertex(s_idxp[k], &o) || o.d0[3] != 0.0f) return 0;
++    a = aiv_clamp(at_rc_eval_x(aiv(0, 0), aiv(0, 1)), 0, 1);
++    if (a.lo != 0.0f || a.hi != 0.0f) return 0;
++    s_cl_due.color &= 0x00FFFFFFu;
++    if (!told++) fprintf(stderr, "[GPU] f%u the clear of the screen waits for the scene, with its quad\n", s_gpu_frame);
++    return 1;
++}
++#endif
++
+ #define AT_MEMO_SLOTS 2048
+ typedef struct { uint32_t h1, h2; uint8_t used, pass_unknown, can_pass; } AtMemo;
+ static AtMemo s_atm[AT_MEMO_SLOTS];
+@@ -7926,8 +8037,13 @@
      return 1;
  }
  
@@ -766,7 +884,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      static int on = -1;
      uint32_t ref = s_gpu.alpha_ref & 0xFF, func = s_gpu.alpha_func & 7;
      AIv out;
-@@ -8054,6 +8123,16 @@
+@@ -8054,6 +8170,16 @@
              if (pass_unknown) { s_at_early_pass++; s_at_skip_proof++; return 1; }
              if (!need4 && !need5) return 0;      /* nothing more to know */
              if (!can_pass) { s_at_early_fail++; return 0; }
@@ -783,7 +901,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          }
          /* First without reading any vertices: a vertex program whose alpha
           * is a material constant, its lighting terms multiplied away by
-@@ -8075,6 +8154,7 @@
+@@ -8075,6 +8201,7 @@
      }
      ok = at_passes(out, func, ref);
      if (ok) s_at_skip_proof++;
@@ -791,7 +909,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      return ok;
  }
  
-@@ -9427,7 +9507,7 @@
+@@ -9427,7 +9554,7 @@
      int i;
      s_lc.due = s_gpu_frame - 1000u;
      for (i = 0; i < s_nrts; i++)
@@ -800,7 +918,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      if (!to || !to->tex || !scene) return;
      gpu_blur_quad(to->fbo, scene->tex, -1.0f, to->tw, to->th);
      to->last_frame = s_gpu_frame;
-@@ -9441,7 +9521,7 @@
+@@ -9441,7 +9568,7 @@
      if (s_lc.on < 0) { const char *e = getenv("FIFS_LATECOPY"); s_lc.on = !(e && e[0] == '0'); }
      if (!s_lc.on || s_gpu.blend_enable || s_gpu.idx_count != 4 || !s_gpu.pitch || s_gpu.pitch / surface_bpp() > 320) return 0;
      from = gpu_rt_find(s_gpu.texs[0].offset);
@@ -809,7 +927,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      if (s_lc.due == s_gpu_frame) { gpu_late_now(); return 0; }          // (the glow's copy: now)
      to = gpu_rt_find(dma_resolve(s_gpu.color_offset));
      if (!to || !to->tex || to->w != 256 || s_gpu.clip_w != 256 || s_gpu.clip_h != 256) return 0;
-@@ -9463,7 +9543,7 @@
+@@ -9463,7 +9590,7 @@
              if (s_gpu_frame - s_bl.seen != 1u || s_bl.ready == s_gpu_frame || s_gpu.idx_count != 4) return 0;
              from = gpu_rt_find(s_gpu.texs[0].offset);
              scene = gpu_rt_find(dma_resolve(s_gpu.color_offset));
@@ -818,7 +936,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              if (!s_bl.pre.fbo) { gpu_blur_target(&s_bl.pre); if (s_bl.on == 2) gpu_blur_target(&s_bl.test); }
              if (!gpu_blur_quad(s_bl.pre.fbo, scene->tex, -1.0f, 320, 240)) { s_bl.on = 0; return 0; }
              {   // (no depth nor stencil there, and what the title tests them for always passes: gpu_glow_ds)
-@@ -9486,7 +9566,7 @@
+@@ -9486,7 +9613,7 @@
      } else if (s_bl.seen == s_gpu_frame && s_bl.ready == s_gpu_frame && s_bl.due != s_gpu_frame && dma_resolve(s_gpu.color_offset) == s_bl.va) {     // its copy
          const GpuRT *from = gpu_rt_find(s_gpu.texs[0].offset);
          GpuRT *to = gpu_rt_find(s_bl.va);
@@ -827,7 +945,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
          s_bl.due = s_gpu_frame;
          if (s_bl.on == 2) return 0;
          to->last_frame = s_gpu_frame;
-@@ -10802,8 +10882,9 @@
+@@ -10802,8 +10929,9 @@
  
  static void vsh_end_text(Sb *b)
  {
@@ -840,7 +958,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  }
  
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/nv2a_pb_exec.c tree/ext/src/kernel/nv2a_pb_exec.c
---- base/ext/src/kernel/nv2a_pb_exec.c	2026-12-28 15:02:41.440363623 +0000
+--- base/ext/src/kernel/nv2a_pb_exec.c	2027-01-02 11:27:38.731856158 +0000
 +++ tree/ext/src/kernel/nv2a_pb_exec.c	2026-12-28 11:52:01.094191304 +0000
 @@ -328,6 +328,7 @@
      uint32_t two_side_light;            /* SET_TWO_SIDE_LIGHT_EN: back faces take oB0/oB1 */
@@ -916,7 +1034,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      case 0x029C: s_gpu.fog_mode = param; break;
      case 0x09C0: memcpy(&s_gpu.fog_param[0], &param, 4); break;
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/ext/src/kernel/nv2a_shc.inc tree/ext/src/kernel/nv2a_shc.inc
---- base/ext/src/kernel/nv2a_shc.inc	2026-12-28 15:02:41.440637215 +0000
+--- base/ext/src/kernel/nv2a_shc.inc	2027-01-02 11:27:38.732141636 +0000
 +++ tree/ext/src/kernel/nv2a_shc.inc	2026-12-28 11:26:44.544043828 +0000
 @@ -50,7 +50,7 @@
  static volatile uint32_t s_shc_head, s_shc_tail;  /* FIFO: pushed (GPU thread) / popped (compiler thread) */
@@ -959,7 +1077,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
              (unsigned)sceKernelGetThreadCpuAffinityMask(th), s_shc_burst);
  }
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/src/checks.c tree/src/checks.c
---- base/src/checks.c	2026-12-28 15:02:41.449656610 +0000
+--- base/src/checks.c	2027-01-02 11:27:38.737995337 +0000
 +++ tree/src/checks.c	2026-12-28 00:48:37.932778640 +0000
 @@ -53,14 +53,14 @@
  	char path[128];
@@ -982,7 +1100,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  		fatal_error("libshacccg.suprx is not installed.\n\nInstall it with ShaRKBR33D and open the game again.");
  }
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/src/main.c tree/src/main.c
---- base/src/main.c	2026-12-28 15:02:41.449830059 +0000
+--- base/src/main.c	2027-01-02 11:27:38.738152153 +0000
 +++ tree/src/main.c	2026-12-28 14:28:18.105719503 +0000
 @@ -1,5 +1,6 @@
 -/* main.c -- FIFA Street 2 (Xbox) recompilation, PS Vita entry point
@@ -1011,7 +1129,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  	recomp_dispatch_init();
  	fprintf(stderr, "Entering the game\n");
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/src/vita_gpu.c tree/src/vita_gpu.c
---- base/src/vita_gpu.c	2026-12-28 15:02:41.450259343 +0000
+--- base/src/vita_gpu.c	2027-01-02 11:27:38.738568051 +0000
 +++ tree/src/vita_gpu.c	2026-12-28 11:26:33.234964839 +0000
 @@ -244,6 +244,8 @@
          vglDisplayMultisample(present && present[0] == '0' ? SCE_GXM_MULTISAMPLE_NONE : -1);
@@ -1023,7 +1141,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
      {   /* build 136: RECOMP_SHC_FAST=<fastmath><fastint> (default 11) -- the same options for vitaGL's own
           * compiles as for the compiler thread's (nv2a_gpu_gl.inc gpu_cg_opts) */
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/src/without_native.c tree/src/without_native.c
---- base/src/without_native.c	2026-12-28 15:02:41.450448933 +0000
+--- base/src/without_native.c	2027-01-02 11:27:38.738771326 +0000
 +++ tree/src/without_native.c	2026-12-28 00:36:32.887753351 +0000
 @@ -4,3 +4,6 @@
  __attribute__((weak)) void fifs_box_draw(uint32_t indices, uint32_t count) { (void)indices; (void)count; }
@@ -1037,7 +1155,7 @@ Binary files base/tools/__pycache__/live.cpython-313.pyc and tree/tools/__pycach
 Binary files base/tools/__pycache__/postgen.cpython-313.pyc and tree/tools/__pycache__/postgen.cpython-313.pyc differ
 Binary files base/tools/__pycache__/x87.cpython-313.pyc and tree/tools/__pycache__/x87.cpython-313.pyc differ
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/tools/clang-gen-cc.sh tree/tools/clang-gen-cc.sh
---- base/tools/clang-gen-cc.sh	2026-12-28 15:02:41.450501475 +0000
+--- base/tools/clang-gen-cc.sh	2027-01-02 11:27:38.738833614 +0000
 +++ tree/tools/clang-gen-cc.sh	2026-12-28 00:32:54.401546573 +0000
 @@ -38,7 +38,9 @@
  flags=(--target=armv7a-none-eabihf "--sysroot=$SDK/arm-vita-eabi" -isystem "$SDK/arm-vita-eabi/include"
@@ -1051,7 +1169,7 @@ diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x soun
  if [[ "${DAH2_CLANG_PGO_GEN:-0}" == 1 ]]; then
    # the training build (DAH2_PGO=gen): counters for every region; LLVM's profile runtime for the Vita
 diff -ruN -x vgl -x pgo -x buttons.c -x input.c -x native.c -x shaders.c -x sound.c -x system.c base/tools/x87.py tree/tools/x87.py
---- base/tools/x87.py	2026-12-28 15:02:41.450587445 +0000
+--- base/tools/x87.py	2027-01-02 11:27:38.738973277 +0000
 +++ tree/tools/x87.py	2026-12-28 01:44:22.883809155 +0000
 @@ -5,8 +5,11 @@
  # every line, and what every callee leaves on the stack, is worked out first. The top

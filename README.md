@@ -7,10 +7,12 @@ a partire dalla tua copia, e compilato per la PS Vita.
 
 **➜ [Guida all'installazione](INSTALLAZIONE.md)**: requisiti, file del gioco, VPK, impostazioni, problemi comuni.
 
-## Stato (2026-12-28)
+## Stato (2027-01-02)
 - Si gioca su una Vita vera (tre prove del proprietario). Nella terza: 30-40 fotogrammi al secondo, 23 nella zona più lenta.
 - Quarto VPK: il giro di 360 gradi prima di andare avanti è **sparito, confermato sulla console**. Contiene anche meno lavoro nelle zone
   lente (guadagno non ancora misurato sulla console), "PlayStation Vita" al posto di "Xbox" nei testi e 110 shader pronti.
+- Quinto VPK, **non ancora provato sulla console**: il gioco non va più al rallentatore quando i fotogrammi al secondo variano (su Linux dal
+  93-94% al 100% della velocità giusta), meno lavoro per il chip grafico, risoluzione dinamica in larghezza.
 - Shader già compilati nel VPK, contro i fermi a ogni effetto nuovo.
 - La lingua segue quella della console: giocato solo in italiano.
 - I filmati `.xmv` (loghi e video extra) vengono saltati. Provato solo l'inizio del gioco.

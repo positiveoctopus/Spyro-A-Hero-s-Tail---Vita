@@ -7,6 +7,8 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
+#include <time.h>
 #include <unistd.h>
 
 #include "recomp_types.h"
@@ -758,6 +760,33 @@ void sub_00274F08(void) {
 
 /* ---- The main loop ---- */
 
+// How long the next step is to be, in the game's own terms: it divides by a rate, whole pictures a second, that follows the one just
+// measured by a tenth of the difference. The average of rates is not the rate of the average: with pictures of 1 and 2 refreshes in turn
+// it says 45 a second where there are 40, and the game runs 11% slow. Here the time is averaged, and what the steps so far have left
+// behind the clock is made up little by little. SPYRO_TIME=xbox: as the game does. Returns the memory the game smooths from, so that
+// its own sum (a tenth of the rate measured, nine tenths of this) gives the rate wanted
+static double step_mean, step_owed;
+static float step_from(double passed, float measured) {
+	if (passed > 0.1)
+		passed = 0.1;     // a level loaded, a file waited for: that time is not played
+	step_mean += (passed - step_mean) * 0.1;
+	double step = step_mean + (step_owed + passed - step_mean) * 0.1;
+	step = step < 1.0 / 60 ? 1.0 / 60 : step > 1.0 / 12 ? 1.0 / 12 : step;
+	step_owed += passed;
+	return (float)((1 / step - 0.1 * measured) / 0.9);
+}
+
+static void step_taken(double step) {
+	step_owed -= step;
+	step_owed = step_owed < -0.02 ? -0.02 : step_owed > 0.1 ? 0.1 : step_owed;
+}
+
+static double clock_now(void) {
+	struct timespec t;
+	clock_gettime(CLOCK_MONOTONIC, &t);
+	return t.tv_sec + t.tv_nsec * 1e-9;
+}
+
 // One step of the game, if its time has come. The game asks again and again, hundreds of thousands of times a second:
 // while nothing it looks at has changed the answer is the same, and the other threads get the processor meanwhile
 void sub_001B92A0(void) {
@@ -775,12 +804,40 @@ void sub_001B92A0(void) {
 		return;
 	}
 	same = 0;
+	static double last, real, played;
+	static int own = -1, steps;
+	if (own < 0) {
+		const char *e = getenv("SPYRO_TIME");
+		own = !(e && !strcmp(e, "xbox"));
+	}
+	const double at = clock_now(), passed = last > 0 ? at - last : 1.0 / 60, owed = step_owed, mean = step_mean;
+	const float from = MEMF(0x34FAF0);
 	const uint32_t was = MEM32(0x4868EC);
+	if (own && now[1] == 1 && now[2])
+		MEMF(0x34FAF0) = step_from(passed, (float)now[3] / now[2]);
 	MEM32(0x4868EC) = 0xBAD5BAD5u; // a step writes it first of all
 	sub_001B92A0_game();
 	const int waited = MEM32(0x4868EC) == 0xBAD5BAD5u;
-	if (waited)
+	if (waited) {
 		MEM32(0x4868EC) = was;
+		MEMF(0x34FAF0) = from;
+		step_owed = owed;
+		step_mean = mean;
+	} else {
+		const uint32_t rate = MEM32(0x34FBD4);
+		const double step = rate ? 1.0 / rate : 0;
+		step_taken(step);
+		last = at;
+		if (passed < 0.1) {
+			real += passed;
+			played += step;
+		}
+		if (++steps == 600) {
+			fprintf(stderr, "[TIME] 600 steps: the game played %.2f s in %.2f (%.1f%%), now at %u a second\n", played, real, 100 * played / real, rate);
+			steps = 0;
+			real = played = 0;
+		}
+	}
 	if (waited && now[1] == 1 && MEM32(state + 0x978) == now[2])
 		memcpy(seen, now, sizeof seen);
 	else

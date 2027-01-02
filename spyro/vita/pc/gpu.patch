@@ -9,7 +9,29 @@
  static uint32_t s_range_hits, s_range_scans, s_range_changed;      /* vertex range scan cache */
  static uint32_t s_slm_hits, s_slm_miss;                            /* alpha slice memo */
  static uint32_t s_range_verts;                                     /* vertices scanned */
-@@ -2314,6 +2314,18 @@
+@@ -1465,6 +1465,7 @@
+     int tw, th;             /* the GL texture's size (render scale, below) */
+     int cw, ch;             /* the part of it the last frame drew into (dynamic resolution) */
+     uint32_t rs_gen;        /* the render scale it was made for */
++    int kw;                 // spyro: how many of its columns are used (dynamic resolution), from its last full clear on. 0: all
+     int lw;                 /* the title's pixels its texture spans across: w, or half of it (bench, s_bv.fit) */
+     GLuint res_fbo, ms_rb;  /* bench, with multisampling: fbo draws into ms_rb and tex is made from it through res_fbo */
+     uint8_t ms_dirty;       /* ... drawn into since */
+@@ -1663,11 +1664,8 @@
+ static void rs_view(GpuRT *rt)
+ {
+     int cw = rt->tw, ch = rt->th;
+-    if (rs_screen(rt->w) && s_rs_k < 1.0f) {
+-        cw = ((int)(rt->tw * s_rs_k) + 16) & ~31;
+-        if (cw > rt->tw) cw = rt->tw;
+-        if (cw < 64) cw = 64;
+-    }
++    // spyro: not s_rs_k itself: the loading screens go on with the picture already there, which another width would move
++    if (rs_screen(rt->w) && rt->kw && rt->kw < cw) cw = rt->kw;
+     rt->cw = cw; rt->ch = ch;
+     gpu_viewport(0, 0, cw, ch);
+     if (s_gpu.clip_x == 0 && s_gpu.clip_y == 0 && (int)s_gpu.clip_w >= rt->lw && (int)s_gpu.clip_h >= rt->h)
+@@ -2314,6 +2312,18 @@
          uint32_t block = d3d8_format_dxt_block_bytes(t->color);
          if (dxt_ok < 0)
              dxt_ok = !getenv("RECOMP_GPU_NO_DXT") && !getenv("RECOMP_TEX_DUMP");
@@ -28,7 +50,7 @@
          if (block && dxt_ok && !s_dxt_broken) {
              GLenum ifmt = t->color == 0x0C ? GL_COMPRESSED_RGBA_S3TC_DXT1_EXT
                          : t->color == 0x0E ? GL_COMPRESSED_RGBA_S3TC_DXT3_EXT
-@@ -2999,7 +3011,7 @@
+@@ -2999,7 +3009,7 @@
          static int16_t slot[4096];
          // fifastreet: the pitch register says something only of the linear formats: with it, a match began with every texture sent again
          const uint32_t pitch = tex_size_from_format(t->color) ? 0 : t->pitch;
@@ -37,7 +59,7 @@
          int si = slot[sk] - 1;
  #define GPU_TEX_MATCH(c) ((c)->va == t->offset && (c)->fmt == t->color && (c)->w == t->width \
              && (c)->h == t->height && (c)->pitch == pitch && (c)->palette == (t->color == 0x0B ? t->palette : 0) \
-@@ -3228,8 +3240,8 @@
+@@ -3228,8 +3238,8 @@
      "varying vec4 v_t0; varying vec4 v_t1; varying vec4 v_t2; varying vec4 v_t3;\n"
      "void main() {\n"
      "  float w = a_pos.w;\n"
@@ -48,7 +70,7 @@
      "  v_d0 = a_d0; v_d1 = a_d1; v_fog = a_fog;\n"
      "  v_t0 = vec4(a_t0.xy*u_tsv[0].xy, a_t0.zw); v_t1 = vec4(a_t1.xy*u_tsv[1].xy, a_t1.zw);\n"
      "  v_t2 = vec4(a_t2.xy*u_tsv[2].xy, a_t2.zw); v_t3 = vec4(a_t3.xy*u_tsv[3].xy, a_t3.zw);\n"
-@@ -4030,6 +4042,23 @@
+@@ -4030,6 +4040,23 @@
      return rt;
  }
  
@@ -72,7 +94,7 @@
  static void gpu_set_uniforms(GpuLocs *l, const GpuRT *rt, float ts[4][4])
  {
      float u[30][4];
-@@ -4067,7 +4096,7 @@
+@@ -4067,7 +4094,7 @@
          memcpy(raw + 8, s_gpu.rc.factor1, 32);
          raw[16] = s_gpu.rc.final_c0; raw[17] = s_gpu.rc.final_c1;
          raw[18] = s_gpu.fog_color; raw[19] = (s_gpu.alpha_ref & 0xFF) | zf << 8;
@@ -81,7 +103,7 @@
          memcpy(raw + 21, s_gpu.fog_param, 8);
          raw[23] = (uint32_t)rt->lw | (uint32_t)rt->h << 16;
          memcpy(raw + 24, ts, 64);
-@@ -4076,7 +4105,7 @@
+@@ -4076,7 +4103,7 @@
          memcpy(l->raw, raw, sizeof raw);
      }
      u[0][0] = 2.0f / (float)rt->lw; u[0][1] = 2.0f / (float)rt->h;
@@ -90,7 +112,33 @@
      for (st = 0; st < 8; st++) {
          nv2a_rc_unpack(s_gpu.rc.factor0[st], u[1 + st]);
          nv2a_rc_unpack(s_gpu.rc.factor1[st], u[9 + st]);
-@@ -4285,7 +4314,7 @@
+@@ -4263,6 +4290,17 @@
+     s_gpu.color_mask = cm; s_gpu.depth_mask = dm; s_gpu.depth_test = dt; s_gv_screen = scr;
+ }
+ 
++// spyro: the dynamic width changes here, where nothing of the picture stays
++static void rs_latch(uint32_t param)
++{
++    GpuRT *t;
++    if ((param & 0xF0) != 0xF0 || !s_gpu.color_offset || s_gpu.clip_x || s_gpu.clip_y) return;
++    t = gpu_rt_find(dma_resolve(s_gpu.color_offset));
++    if (!t || !t->tex || !rs_screen(t->w) || (int)s_gpu.clip_w < t->lw || (int)s_gpu.clip_h < t->h) return;
++    t->kw = s_rs_k < 1.0f ? ((int)((float)t->tw * s_rs_k) + 16) & ~31 : 0;
++    if (t->kw && t->kw < 64) t->kw = 64;
++}
++
+ /* CLEAR_SURFACE: colour (bits 4-7), depth (0) and stencil (1), inside the
+  * clip rectangle. */
+ static void gpu_clear(uint32_t param)
+@@ -4273,6 +4311,7 @@
+     gpu_flush();
+     if (!gpu_ready) gpu_init();
+     if (!gpu_ready) return;
++    rs_latch(param);
+     rt = gpu_bind_surface((param & 3) != 0);
+     if (!rt) return;
+     if (s_sv_alias && (param & 0xF0)) {
+@@ -4285,7 +4324,7 @@
      }
      if (param & 0xF0) {
          float c[4];
@@ -99,7 +147,7 @@
          glColorMask((param & 0x20) != 0, (param & 0x40) != 0, (param & 0x80) != 0, (param & 0x10) != 0);
          glClearColor(c[0], c[1], c[2], c[3]);
          bits |= GL_COLOR_BUFFER_BIT;
-@@ -4800,10 +4829,10 @@
+@@ -4800,10 +4839,10 @@
  #endif
              s_t_vsh = s_t_prep = s_t_tex = s_t_unif = s_t_attr = s_t_draw = s_t_flip = s_t_flush = 0;
              if (frames && s_at_tested)
@@ -112,7 +160,7 @@
              if (frames && s_at_glow)
                  fprintf(stderr, "[FPS]   glow passes drawn without an alpha test that discards them whole: %.2f/frame\n",
                          (double)s_at_glow / frames);
-@@ -4823,7 +4852,7 @@
+@@ -4823,7 +4862,7 @@
              }
              shc_report();          /* build 130 */
              s_at_tested = s_at_skip_blend = s_at_skip_proof = 0;
@@ -121,7 +169,7 @@
              s_range_scans = s_range_hits = s_range_changed = 0; s_slm_hits = s_slm_miss = 0; s_range_verts = 0;
              if (s_tframes) {
                  double f2 = (double)s_tframes * 1000.0;
-@@ -5196,8 +5225,8 @@
+@@ -5196,8 +5235,8 @@
                   (used_in & 2u) ? "V1" : "vec4(0.0)");
      sb_add(&b, "  v_fog = u_fogp.x > 0.5 ? clamp(f, 0.0, 1.0) : 1.0;\n"
                 "  float w = oPos.w;\n"
@@ -132,7 +180,7 @@
                 "%s"
                 "  v_d0 = oD0; v_d1 = oD1;\n"
                 "  v_t0 = vec4(oT0.xy*u_tsv[0].xy, oT0.zw); v_t1 = vec4(oT1.xy*u_tsv[1].xy, oT1.zw);\n"
-@@ -5510,11 +5539,14 @@
+@@ -5510,11 +5549,14 @@
      return viv_sane(viv(lo, hi));
  }
  static VIv s_vin[16][4];          /* this draw's input ranges, filled on demand */
@@ -150,7 +198,7 @@
  static uint32_t s_vin_have[16];
  static int s_vin_noscan;          /* inputs read as unknown, without scanning (first try) */
  static int s_at_reference;        /* debug (RECOMP_ATEST_VERIFY): the plain analysis, for comparison */
-@@ -5565,29 +5597,38 @@
+@@ -5565,29 +5607,38 @@
       * values so a rewritten buffer is scanned again. On the Vita a scan is
       * one cache miss per vertex -- thousands per alpha-tested draw. */
      {
@@ -199,7 +247,7 @@
                      s_range_hits++;
                      s_vin[n][comp] = e->r;
                      return e->r;
-@@ -5597,10 +5638,11 @@
+@@ -5597,10 +5648,11 @@
              }
              if (!e->used) break;
          }
@@ -213,7 +261,7 @@
          s_range_verts += cnt;
  #if !defined(__vita__)
          {   static int dbg = -1; static uint32_t lastf, nf;
-@@ -5609,7 +5651,7 @@
+@@ -5609,7 +5661,7 @@
                  if (lastf != s_gpu_frame) { lastf = s_gpu_frame; nf = 0; }
                  if (nf++ < 12)
                      fprintf(stderr, "[RANGE] f%u miss key %08X %08X %u %u inline %d chk %08X slot %u used %d\n",
@@ -222,7 +270,7 @@
              }
          }
  #endif
-@@ -5652,7 +5694,8 @@
+@@ -5652,7 +5704,8 @@
          RangeEnt *e = s_range_pending;
          e->used = 1;
          memcpy(e->key, s_range_key, sizeof e->key);
@@ -232,7 +280,7 @@
          e->r = s_vin[n][comp];
          s_range_pending = NULL;
          s_range_scans++;
-@@ -6306,8 +6349,13 @@
+@@ -6306,8 +6359,13 @@
      return 1;
  }
  
@@ -246,7 +294,7 @@
      static int on = -1;
      uint32_t ref = s_gpu.alpha_ref & 0xFF, func = s_gpu.alpha_func & 7;
      AIv out;
-@@ -6434,6 +6482,16 @@
+@@ -6434,6 +6492,16 @@
              if (pass_unknown) { s_at_early_pass++; s_at_skip_proof++; return 1; }
              if (!need4 && !need5) return 0;      /* nothing more to know */
              if (!can_pass) { s_at_early_fail++; return 0; }
@@ -263,7 +311,7 @@
          }
          /* First without reading any vertices: a vertex program whose alpha
           * is a material constant, its lighting terms multiplied away by
-@@ -6455,6 +6513,7 @@
+@@ -6455,6 +6523,7 @@
      }
      ok = at_passes(out, func, ref);
      if (ok) s_at_skip_proof++;

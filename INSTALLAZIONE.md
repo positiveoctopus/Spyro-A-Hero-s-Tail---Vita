@@ -93,6 +93,9 @@ Nel file di testo `ux0:data/spyroaht/env.txt`, una per riga. Senza file vanno be
 | `SPYRO_BUTTONS=xbox` | tasti Xbox nei messaggi |
 | `SPYRO_TEXT=xbox` | "Xbox" nelle frasi sui salvataggi |
 | `SPYRO_TURN=xbox` | rotazione di Spyro come nell'originale (con il giro di 360 gradi) |
+| `SPYRO_TIME=xbox` | velocità del gioco calcolata come nell'originale (rallenta se i fotogrammi al secondo variano) |
+| `RECOMP_GPU_RDYN=0` | sempre 960 colonne. Senza, nelle zone pesanti la larghezza scende fino a 643 |
+| `FIFS_MSAA=0` | senza antialiasing: bordi più seghettati, forse più veloce |
 | `DAH2_PROF_SECS=20` | scrive nel registro dove va il tempo, ogni 20 secondi. Solo per le prove |
 
 ## Se qualcosa non va
